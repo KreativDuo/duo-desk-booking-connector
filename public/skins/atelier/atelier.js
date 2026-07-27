@@ -98,6 +98,7 @@
     return m + ' Min';
   }
   function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function moreCategoryText() { return CONFIG.hiddenCategoryCount ? '+ ' + CONFIG.hiddenCategoryCount + ' weitere' : ''; }
 
   function canCover(expert, selIds) {
     if (expert.any) return false;
@@ -284,7 +285,7 @@
     if (showSuggestions) {
       el.suggestions.innerHTML = CONFIG.suggestions.map(label =>
         '<div class="ddb_suggestion-chip" data-action="set-query" data-id="' + escapeHtml(label) + '">' + escapeHtml(label) + '</div>'
-      ).join('');
+      ).join('') + (CONFIG.hiddenCategoryCount ? '<div class="ddb_suggestion-chip ddb_suggestion-chip-more" data-action="focus-search">' + escapeHtml(moreCategoryText()) + '</div>' : '');
       el.popularStrip.innerHTML = CONFIG.services.filter(s => s.pop).map(s => {
         const on = state.sel.includes(s.id);
         return '<div class="ddb_popular-card' + (on ? ' ddb_is-selected' : '') + '" data-action="toggle-service" data-id="' + s.id + '">' +
@@ -480,6 +481,9 @@
         break;
       }
       case 'set-query': state.query = id; break;
+      case 'focus-search':
+        if (el.search && el.search.focus) el.search.focus();
+        break;
       case 'clear-query': state.query = ''; el.search.value = ''; break;
       case 'toggle-sheet': state.sheetOpen = !state.sheetOpen; break;
       case 'close-sheet': state.sheetOpen = false; break;

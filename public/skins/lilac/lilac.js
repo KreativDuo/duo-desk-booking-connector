@@ -103,6 +103,8 @@
   }
   function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   function catName(id) { const c = CONFIG.cats.find(c => c.id === id); return c ? c.name : ''; }
+  function visibleCats() { return CONFIG.visibleCats || CONFIG.cats; }
+  function moreCategoryText() { return CONFIG.hiddenCategoryCount ? '+ ' + CONFIG.hiddenCategoryCount + ' weitere' : ''; }
   function highlightMatch(text, q) {
     if (!q) return escapeHtml(text);
     const idx = text.toLowerCase().indexOf(q);
@@ -271,12 +273,12 @@
           '<div class="ddb_hero-name">' + escapeHtml(s.name) + '</div>' +
           '<div class="ddb_hero-meta">' + s.dur + ' Min · ' + fmtPrice(s.price) + '</div></div>';
       }).join('');
-      el.catGrid.innerHTML = CONFIG.cats.map(c => {
-        const n = CONFIG.services.filter(s => s.cat === c.id).length;
+      el.catGrid.innerHTML = visibleCats().map(c => {
+        const n = c.count || CONFIG.services.filter(s => s.cat === c.id).length;
         return '<div class="ddb_cat-tile" data-action="select-cat" data-id="' + c.id + '">' +
           '<div class="ddb_cat-icon">' + c.name[0] + '</div>' +
           '<div class="ddb_cat-name">' + escapeHtml(c.name) + '</div><div class="ddb_cat-count">' + n + ' Leistungen</div></div>';
-      }).join('');
+      }).join('') + (CONFIG.hiddenCategoryCount ? '<div class="ddb_cat-tile ddb_cat-tile-more" data-action="focus-search"><div class="ddb_cat-icon">+</div><div class="ddb_cat-name">' + escapeHtml(moreCategoryText()) + '</div><div class="ddb_cat-count">per Suche finden</div></div>' : '');
     } else {
       el.catServiceList.innerHTML = CONFIG.services.filter(s => s.cat === state.cat).map(s => {
         const on = state.sel.includes(s.id);
@@ -412,6 +414,9 @@
         break;
       }
       case 'select-cat': state.cat = id; break;
+      case 'focus-search':
+        if (el.search && el.search.focus) el.search.focus();
+        break;
       case 'clear-cat': state.cat = null; break;
       case 'clear-query': state.query = ''; el.search.value = ''; break;
       case 'toggle-service': toggleInArray(state.sel, id); state.time = null; state.autoSlotApplied = false; break;

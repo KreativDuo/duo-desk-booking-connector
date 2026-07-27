@@ -116,6 +116,8 @@
   }
   function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   function catName(id) { const c = CONFIG.cats.find(x => x.id === id); return c ? c.name : ''; }
+  function visibleCats() { return CONFIG.visibleCats || CONFIG.cats; }
+  function moreCategoryText() { return CONFIG.hiddenCategoryCount ? '+ ' + CONFIG.hiddenCategoryCount + ' weitere' : ''; }
   function pad(n) { return String(n).padStart(2, '0'); }
   function weekdayOf(day) { return ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][new Date(2025, 11, day).getDay()]; }
   function bookingNumber() { return 'Buchung #DD-2025-0428'; }
@@ -313,12 +315,12 @@
       el.quickRow.innerHTML = CONFIG.quickFilters.map(qd =>
         '<div class="ddb_quick-chip' + (state.quick === qd.id ? ' ddb_is-active' : '') + '" data-action="toggle-quick" data-id="' + qd.id + '">' + qd.label + '</div>'
       ).join('');
-      el.catGrid.innerHTML = CONFIG.cats.map(c => {
-        const n = CONFIG.services.filter(s => s.cat === c.id).length;
+      el.catGrid.innerHTML = visibleCats().map(c => {
+        const n = c.count || CONFIG.services.filter(s => s.cat === c.id).length;
         return '<div class="ddb_cat-tile" data-action="select-category" data-id="' + c.id + '">' +
           '<div class="ddb_cat-icon" style="background:' + c.tint + ';color:' + c.fg + '">' + c.initial + '</div>' +
           '<div class="ddb_cat-name">' + escapeHtml(c.name) + '</div><div class="ddb_cat-count">' + n + ' Leistungen</div></div>';
-      }).join('');
+      }).join('') + (CONFIG.hiddenCategoryCount ? '<div class="ddb_cat-tile ddb_cat-tile-more" data-action="focus-search"><div class="ddb_cat-icon">+</div><div class="ddb_cat-name">' + escapeHtml(moreCategoryText()) + '</div><div class="ddb_cat-count">per Suche finden</div></div>' : '');
       el.topGrid.innerHTML = CONFIG.services.filter(s => s.top).map(s => svcCardHtml(s, false)).join('');
     }
   }
@@ -467,6 +469,9 @@
       case 'toggle-product': toggleInArray(state.selectedProducts, id); break;
       case 'toggle-quick': state.quick = state.quick === id ? null : id; state.activeCategory = null; state.query = ''; el.query.value = ''; break;
       case 'select-category': state.activeCategory = id; state.quick = null; state.query = ''; el.query.value = ''; break;
+      case 'focus-search':
+        if (el.query && el.query.focus) el.query.focus();
+        break;
       case 'clear-filters': state.query = ''; state.quick = null; state.activeCategory = null; el.query.value = ''; break;
       case 'clear-selection': state.selected = []; state.date = null; state.time = null; state.autoSlotApplied = false; break;
       case 'select-staff': state.staff = id; state.date = null; state.time = null; state.autoSlotApplied = false; break;

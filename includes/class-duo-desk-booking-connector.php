@@ -8,7 +8,7 @@ final class Duo_Desk_Booking_Connector {
     protected string $version;
 
     public function __construct() {
-        $this->version = defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.3';
+        $this->version = defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.4';
         $this->plugin_name = 'duo-desk-booking-connector';
 
         $this->load_dependencies();

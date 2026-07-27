@@ -4,6 +4,14 @@ All notable changes to Duo Desk Booking Connector are documented in this file.
 
 The format follows Keep a Changelog principles, and this project uses semantic versioning.
 
+## [0.3.4] - 2026-07-27
+
+### Changed
+
+- Booking category filters now show only the top four categories by service count.
+- Hidden categories remain reachable through the live search field via a compact "more categories" chip.
+- Template skin category filters now carry category service counts for better prioritization.
+
 ## [0.3.3] - 2026-07-27
 
 ### Fixed

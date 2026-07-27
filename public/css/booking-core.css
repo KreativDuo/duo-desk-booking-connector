@@ -225,6 +225,16 @@
   display: none !important;
 }
 
+.duo-desk-booking.duo-desk-booking[data-module="booking"] :is(.ddb-category-card-more, .ddb_cat-tile-more, .ddb_suggestion-chip-more) {
+  border-style: dashed;
+  cursor: text;
+  opacity: 0.82;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"] :is(.ddb-category-card-more, .ddb_cat-tile-more, .ddb_suggestion-chip-more):hover {
+  opacity: 1;
+}
+
 .duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb-scrollbar-host {
   position: relative;
 }

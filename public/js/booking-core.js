@@ -197,6 +197,14 @@
     })[quick] || "Suchergebnisse";
   }
 
+  function visibleCategoryLimit() {
+    return 4;
+  }
+
+  function categoryOverflowText(count) {
+    return count > 0 ? "+ " + count + " weitere" : "";
+  }
+
   function imageHtml(url, alt, fallbackClass) {
     if (url) {
       return '<img src="' + escapeHtml(url) + '" alt="' + escapeHtml(alt) + '" loading="lazy">';
@@ -488,6 +496,11 @@
         self.activeCategory = "";
         self.query = "";
         self.render();
+      } else if (action && action.dataset.action === "focus-search") {
+        var searchInput = self.root.querySelector(".ddb-search-input");
+        if (searchInput && searchInput.focus) {
+          searchInput.focus();
+        }
       } else if (staff) {
         self.staffSelections[staff.dataset.staffService] = parseInt(staff.dataset.staffId, 10) || 0;
         self.selectedSlot = null;
@@ -1041,21 +1054,33 @@
       return this.renderNoirServices();
     }
 
-    var categories = this.categories();
+    var allCategories = this.categories();
+    var categories = allCategories.slice(0, visibleCategoryLimit());
+    var overflow = allCategories.length - categories.length;
     var services = this.filteredServices();
     var popular = this.services.filter(isTopService).slice(0, 4);
+    var categoryCards = categories.map(function (category) {
+      return '<button type="button" class="ddb-category-card" data-category="' + escapeHtml(category.title) + '">' + imageHtml(category.image_url || this.fallbacks.category, category.title, "is-category") + '<strong>' + escapeHtml(category.title) + '</strong><span>' + category.count + ' Leistungen</span></button>';
+    }, this).join("");
+    if (overflow > 0) {
+      categoryCards += '<button type="button" class="ddb-category-card ddb-category-card-more" data-action="focus-search"><strong>' + escapeHtml(categoryOverflowText(overflow)) + '</strong><span>per Suche finden</span></button>';
+    }
     return [
       '<section class="ddb-search"><span>Suche</span><input class="ddb-search-input" type="search" value="' + escapeHtml(this.query) + '" placeholder="Leistung suchen"></section>',
       popular.length ? '<section class="ddb-block ddb-popular"><h3>Beliebte Leistungen</h3><div class="ddb-card-grid">' + popular.map(this.serviceCardHtml, this).join("") + '</div></section>' : "",
-      '<section class="ddb-block"><h3>Wonach suchst du?</h3><div class="ddb-category-grid">' + categories.map(function (category) {
-        return '<button type="button" class="ddb-category-card" data-category="' + escapeHtml(category.title) + '">' + imageHtml(category.image_url || this.fallbacks.category, category.title, "is-category") + '<strong>' + escapeHtml(category.title) + '</strong><span>' + category.count + ' Leistungen</span></button>';
-      }, this).join("") + '</div></section>',
+      '<section class="ddb-block"><h3>Wonach suchst du?</h3><div class="ddb-category-grid">' + categoryCards + '</div></section>',
       '<section class="ddb-block"><h3>' + escapeHtml(this.activeCategory || (this.query ? "Suchergebnisse" : "Alle Leistungen")) + '</h3><div class="ddb-service-list">' + (services.map(this.serviceCardHtml, this).join("") || '<p class="ddb-empty">Keine Treffer.</p>') + '</div></section>'
     ].join("");
   };
 
   BookingWidget.prototype.renderLilacServices = function () {
-    var categories = this.categories();
+    var allCategories = this.categories();
+    var categories = allCategories.slice(0, visibleCategoryLimit());
+    var overflow = allCategories.length - categories.length;
+    var categoryCards = categories.map(this.categoryTileHtml, this).join("");
+    if (overflow > 0) {
+      categoryCards += '<button type="button" class="ddb-category-card ddb-category-card-lilac ddb-category-card-more" data-action="focus-search"><strong>' + escapeHtml(categoryOverflowText(overflow)) + '</strong><span>per Suche finden</span></button>';
+    }
     var services = this.filteredServices();
     var popular = this.services.filter(isTopService).slice(0, 4);
     if (this.activeCategory || this.query) {
@@ -1066,7 +1091,7 @@
     }
     return [
       popular.length ? '<section class="ddb-block ddb-popular"><p class="ddb-overline">Oft gebucht</p><div class="ddb-card-grid">' + popular.map(this.serviceCardHtml, this).join("") + '</div></section>' : "",
-      '<section class="ddb-block"><p class="ddb-overline">Alle Kategorien</p><div class="ddb-category-grid">' + categories.map(this.categoryTileHtml, this).join("") + '</div></section>'
+      '<section class="ddb-block"><p class="ddb-overline">Top Kategorien</p><div class="ddb-category-grid">' + categoryCards + '</div></section>'
     ].join("");
   };
 
@@ -1255,9 +1280,15 @@
     return '<button type="button" class="ddb-product-card' + active + '" data-product-id="' + id + '" aria-pressed="' + pressed + '"><span class="ddb-product-top">' + this.productSwatchHtml(product, "") + check + '</span><strong>' + title + '</strong><span>' + description + '</span><em>' + price + '</em></button>';
   };
   BookingWidget.prototype.renderBoutiqueServices = function () {
-    var categories = this.categories();
+    var allCategories = this.categories();
+    var categories = allCategories.slice(0, visibleCategoryLimit());
+    var overflow = allCategories.length - categories.length;
     var services = this.filteredServices();
     var popular = this.services.filter(isTopService).slice(0, 4);
+    var categoryCards = categories.map(this.boutiqueCategoryHtml, this).join("");
+    if (overflow > 0) {
+      categoryCards += '<button type="button" class="ddb-boutique-category-card ddb-category-card-more" data-action="focus-search"><strong>' + escapeHtml(categoryOverflowText(overflow)) + '</strong><span>per Suche finden</span></button>';
+    }
     var isResult = !!(this.query || this.activeCategory || this.activeQuick);
     var resultTitle = this.activeQuick ? quickFilterLabel(this.activeQuick) : (this.activeCategory || "Suchergebnisse");
     var quickFilters = [
@@ -1273,7 +1304,7 @@
       '<section class="ddb-boutique-search ddb-search"><span>Suche</span><input class="ddb-search-input" type="search" value="' + escapeHtml(this.query) + '" placeholder="Leistung suchen, z. B. Balayage"></section>',
       isResult ? '<button type="button" class="ddb-link-back" data-category="">&lsaquo; Uebersicht</button><h2>' + escapeHtml(resultTitle) + '</h2><p class="ddb-overline">' + services.length + ' Treffer</p><div class="ddb-boutique-service-grid">' + (services.map(this.boutiqueServiceHtml, this).join("") || '<p class="ddb-empty">Keine Treffer.</p>') + '</div>' : [
         '<div class="ddb-quick-picks ddb-quick-picks-boutique">' + quickFilters + '</div>',
-        '<h2>Wonach suchst du?</h2><div class="ddb-category-grid ddb-boutique-category-grid">' + categories.map(this.boutiqueCategoryHtml, this).join("") + '</div>',
+        '<h2>Wonach suchst du?</h2><div class="ddb-category-grid ddb-boutique-category-grid">' + categoryCards + '</div>',
         popular.length ? '<h2>Beliebte Leistungen</h2><div class="ddb-boutique-service-grid">' + popular.map(this.boutiqueServiceHtml, this).join("") + '</div>' : ""
       ].join("")
     ].join("");
@@ -2298,7 +2329,9 @@
       }
       map[category].count += 1;
     });
-    return Object.keys(map).sort(function (a, b) { return a.localeCompare(b); }).map(function (key) { return map[key]; });
+    return Object.keys(map).map(function (key) { return map[key]; }).sort(function (left, right) {
+      return right.count - left.count || left.title.localeCompare(right.title);
+    });
   };
 
   BookingWidget.prototype.groupedServices = function () {
@@ -3358,18 +3391,24 @@
             id: categoryTitle,
             catId: categoryId,
             name: categoryTitle,
-            initial: categoryTitle.slice(0, 1).toUpperCase()
+            initial: categoryTitle.slice(0, 1).toUpperCase(),
+            count: 0
           };
         }
+        categories[categoryTitle].count += 1;
       });
       var categoryList = Object.keys(categories).map(function (key) {
         return categories[key];
+      }).sort(function (left, right) {
+        return right.count - left.count || left.name.localeCompare(right.name);
       });
       if (Array.isArray(config.cats)) {
         config.cats = categoryList;
       }
+      config.visibleCats = categoryList.slice(0, visibleCategoryLimit());
+      config.hiddenCategoryCount = Math.max(0, categoryList.length - config.visibleCats.length);
       if (Array.isArray(config.suggestions)) {
-        config.suggestions = categoryList.map(function (category) {
+        config.suggestions = config.visibleCats.map(function (category) {
           return category.name || category.id || "";
         }).filter(Boolean);
       }
