@@ -18,6 +18,11 @@
   --ddb-border: #e7e2f5;
   --ddb-heading-font: inherit;
   --ddb-body-font: inherit;
+  --ddb-booking-max-height-desktop: 860px;
+  --ddb-booking-max-height-laptop: 780px;
+  --ddb-booking-max-height-tablet: 700px;
+  --ddb-booking-max-height-mobile: 620px;
+  --ddb-booking-current-max-height: var(--ddb-booking-max-height-desktop);
   color: var(--ddb-text);
   font-family: var(--ddb-body-font), ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
@@ -135,6 +140,85 @@
   display: block;
   height: auto;
   max-width: 100%;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_widget,
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_booking,
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_layout,
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_main,
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_content-col {
+  min-height: 0;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_widget {
+  height: min(var(--ddb-booking-current-max-height), 100vh);
+  height: min(var(--ddb-booking-current-max-height), 100svh);
+  max-height: var(--ddb-booking-current-max-height);
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] :is(.ddb_scroll, .ddb_body) {
+  max-height: 100%;
+  overscroll-behavior: contain;
+  position: relative;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] :is(.ddb_scroll, .ddb_body)::-webkit-scrollbar {
+  display: none;
+  height: 0;
+  width: 0;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb-scrollbar-host {
+  position: relative;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb-custom-scrollbar {
+  background: color-mix(in srgb, var(--ddb-border), transparent 35%);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: 8px;
+  top: 12px;
+  transition: opacity 0.18s ease;
+  width: 5px;
+  z-index: 30;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb-custom-scrollbar__thumb {
+  background: var(--ddb-accent);
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ddb-accent), transparent 55%);
+  min-height: 32px;
+  transform: translateY(0);
+  width: 100%;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb-scrollbar-host.ddb-has-scroll:hover > .ddb-custom-scrollbar,
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb-scrollbar-host.ddb-has-scroll:focus-within > .ddb-custom-scrollbar,
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb-scrollbar-host.ddb-is-scrolling > .ddb-custom-scrollbar,
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb-scrollbar-host.ddb-is-dragging > .ddb-custom-scrollbar {
+  opacity: 1;
+}
+
+@media (max-width: 1199px) {
+  .duo-desk-booking {
+    --ddb-booking-current-max-height: var(--ddb-booking-max-height-laptop);
+  }
+}
+
+@media (max-width: 1023px) {
+  .duo-desk-booking {
+    --ddb-booking-current-max-height: var(--ddb-booking-max-height-tablet);
+  }
+}
+
+@media (max-width: 759px) {
+  .duo-desk-booking {
+    --ddb-booking-current-max-height: var(--ddb-booking-max-height-mobile);
+  }
 }
 
 .duo-desk-booking.duo-desk-booking :is(svg) {

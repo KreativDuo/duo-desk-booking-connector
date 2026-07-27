@@ -2904,6 +2904,169 @@
     });
   }
 
+  /**
+   * Adds a DUO Desk visual scrollbar to native scroll containers.
+   *
+   * The native scrollbar stays hidden while keyboard, wheel, and touch scrolling
+   * continue to use browser scrolling behavior.
+   *
+   * @param {HTMLElement} root Booking widget root element.
+   * @return {void}
+   */
+  function enhanceBookingScrollbars(root) {
+    if (!root || !root.querySelectorAll || root.dataset.ddbScrollbarsInitialized === "1") {
+      return;
+    }
+
+    root.dataset.ddbScrollbarsInitialized = "1";
+    Array.prototype.slice.call(root.querySelectorAll(".ddb_scroll, .ddb_body")).forEach(function (scrollArea) {
+      createVisualScrollbar(root, scrollArea);
+    });
+  }
+
+  /**
+   * Creates and syncs a custom scrollbar for one scroll area.
+   *
+   * @param {HTMLElement} root Booking widget root element.
+   * @param {HTMLElement} scrollArea Native scrollable content area.
+   * @return {void}
+   */
+  function createVisualScrollbar(root, scrollArea) {
+    var host = scrollArea.parentElement || root;
+    var rail = document.createElement("div");
+    var thumb = document.createElement("div");
+    var scrollTimer = null;
+    var dragging = false;
+    var dragStartY = 0;
+    var dragStartScrollTop = 0;
+
+    scrollArea.classList.add("ddb-js-scroll");
+    host.classList.add("ddb-scrollbar-host");
+    rail.className = "ddb-custom-scrollbar";
+    rail.setAttribute("aria-hidden", "true");
+    thumb.className = "ddb-custom-scrollbar__thumb";
+    rail.appendChild(thumb);
+    host.appendChild(rail);
+
+    function metrics() {
+      var maxScroll = Math.max(0, scrollArea.scrollHeight - scrollArea.clientHeight);
+      var railHeight = Math.max(0, rail.clientHeight);
+      var thumbHeight = maxScroll > 0
+        ? Math.max(32, Math.round(scrollArea.clientHeight / scrollArea.scrollHeight * railHeight))
+        : railHeight;
+
+      return {
+        maxScroll: maxScroll,
+        railHeight: railHeight,
+        thumbHeight: Math.min(railHeight, thumbHeight),
+        maxThumbTop: Math.max(0, railHeight - thumbHeight)
+      };
+    }
+
+    function updateRailPosition() {
+      var hostRect = host.getBoundingClientRect();
+      var areaRect = scrollArea.getBoundingClientRect();
+      var top = Math.max(0, Math.round(areaRect.top - hostRect.top + 12));
+      var bottom = Math.max(0, Math.round(hostRect.bottom - areaRect.bottom + 12));
+
+      rail.style.top = top + "px";
+      rail.style.bottom = bottom + "px";
+    }
+
+    function update() {
+      updateRailPosition();
+      var data = metrics();
+      var hasScroll = data.maxScroll > 2 && data.railHeight > 36;
+      host.classList.toggle("ddb-has-scroll", hasScroll);
+      rail.hidden = !hasScroll;
+      if (!hasScroll) {
+        return;
+      }
+
+      thumb.style.height = data.thumbHeight + "px";
+      var top = data.maxScroll > 0 ? scrollArea.scrollTop / data.maxScroll * data.maxThumbTop : 0;
+      thumb.style.transform = "translateY(" + Math.round(top) + "px)";
+    }
+
+    function queueUpdate() {
+      window.requestAnimationFrame(update);
+    }
+
+    function showWhileScrolling() {
+      host.classList.add("ddb-is-scrolling");
+      if (scrollTimer) {
+        window.clearTimeout(scrollTimer);
+      }
+      scrollTimer = window.setTimeout(function () {
+        host.classList.remove("ddb-is-scrolling");
+      }, 700);
+      queueUpdate();
+    }
+
+    function scrollToPointer(clientY) {
+      var data = metrics();
+      var rect = rail.getBoundingClientRect();
+      var targetTop = Math.max(0, Math.min(data.maxThumbTop, clientY - rect.top - data.thumbHeight / 2));
+      scrollArea.scrollTop = data.maxThumbTop > 0 ? targetTop / data.maxThumbTop * data.maxScroll : 0;
+    }
+
+    scrollArea.addEventListener("scroll", showWhileScrolling, { passive: true });
+    rail.addEventListener("pointerdown", function (event) {
+      event.preventDefault();
+      dragging = event.target === thumb;
+      host.classList.add("ddb-is-dragging");
+      if (dragging) {
+        dragStartY = event.clientY;
+        dragStartScrollTop = scrollArea.scrollTop;
+      } else {
+        scrollToPointer(event.clientY);
+      }
+      if (rail.setPointerCapture) {
+        rail.setPointerCapture(event.pointerId);
+      }
+    });
+    rail.addEventListener("pointermove", function (event) {
+      if (!host.classList.contains("ddb-is-dragging")) {
+        return;
+      }
+      event.preventDefault();
+      if (!dragging) {
+        scrollToPointer(event.clientY);
+        return;
+      }
+      var data = metrics();
+      var delta = event.clientY - dragStartY;
+      scrollArea.scrollTop = dragStartScrollTop + (data.maxThumbTop > 0 ? delta / data.maxThumbTop * data.maxScroll : 0);
+    });
+    rail.addEventListener("pointerup", function (event) {
+      host.classList.remove("ddb-is-dragging");
+      dragging = false;
+      if (rail.releasePointerCapture) {
+        rail.releasePointerCapture(event.pointerId);
+      }
+      queueUpdate();
+    });
+    rail.addEventListener("pointercancel", function () {
+      host.classList.remove("ddb-is-dragging");
+      dragging = false;
+      queueUpdate();
+    });
+
+    if (typeof ResizeObserver === "function") {
+      var resizeObserver = new ResizeObserver(queueUpdate);
+      resizeObserver.observe(scrollArea);
+      resizeObserver.observe(host);
+    }
+
+    if (typeof MutationObserver === "function") {
+      var mutationObserver = new MutationObserver(queueUpdate);
+      mutationObserver.observe(scrollArea, { childList: true, subtree: true, attributes: true });
+    }
+
+    window.addEventListener("resize", queueUpdate);
+    queueUpdate();
+  }
+
   function initBookingWidgets(scope) {
     var rootScope = scope && scope.querySelectorAll ? scope : document;
     var bookingRoots = Array.prototype.slice.call(rootScope.querySelectorAll('.duo-desk-booking[data-module="booking"]'));
@@ -2921,10 +3084,12 @@
 
     bookingRoots.forEach(function (root) {
       if (root.dataset.ddbInitialized === "1") {
+        enhanceBookingScrollbars(root);
         return;
       }
       if (root.dataset.renderer === "template") {
         root.dataset.ddbInitialized = "1";
+        enhanceBookingScrollbars(root);
         document.dispatchEvent(new CustomEvent("duoDeskBookingTemplateMounted", {
           detail: { root: root, skin: root.dataset.skin || "" }
         }));
@@ -2933,6 +3098,7 @@
       root.dataset.ddbInitialized = "1";
       root.ddbWidget = new BookingWidget(root);
       root.ddbWidget.init();
+      enhanceBookingScrollbars(root);
     });
     lastMinuteRoots.forEach(function (root) {
       if (root.dataset.ddbInitialized === "1") {
@@ -3012,6 +3178,7 @@
   window.addEventListener("hashchange", handlePromotionHash);
 
   window.DuoDeskBookingInit = initBookingWidgets;
+  window.DuoDeskBookingRefreshScrollbars = enhanceBookingScrollbars;
   window.loadLiveData = window.loadLiveData || function (root, config) {
     if (!root || !config || !root.dataset || !root.dataset.instance) {
       return Promise.resolve();

@@ -4,6 +4,20 @@ All notable changes to Duo Desk Booking Connector are documented in this file.
 
 The format follows Keep a Changelog principles, and this project uses semantic versioning.
 
+## [0.3.0] - 2026-07-27
+
+### Added
+
+- Global Booking UI options for frontend booking height on desktop, laptop, tablet, and mobile.
+- Shortcode and Elementor overrides for booking height per breakpoint.
+- Custom DUO Desk visual scrollbar for long booking content areas.
+- Live preview support for booking height options.
+
+### Changed
+
+- Template booking widgets now constrain their visible height and scroll long service/category content internally.
+- Native scrollbars are hidden in booking content areas in favor of the custom visual scrollbar.
+
 ## [0.2.0] - 2026-07-27
 
 ### Added

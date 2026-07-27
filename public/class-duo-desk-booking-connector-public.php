@@ -182,6 +182,10 @@ final class Duo_Desk_Booking_Connector_Public {
             'brand_name' => '',
             'privacy_url' => '',
             'terms_url' => '',
+            'booking_height_desktop' => '',
+            'booking_height_laptop' => '',
+            'booking_height_tablet' => '',
+            'booking_height_mobile' => '',
         ], $atts, 'duo_desk_booking');
 
         $instance_key = sanitize_key((string)$atts['instance']);
@@ -196,6 +200,10 @@ final class Duo_Desk_Booking_Connector_Public {
         $id = wp_unique_id('duo-desk-booking-');
         $style = Duo_Desk_Booking_Connector_Skins::css_vars($skin, $ui_options, [
             'accent_color' => (string)$atts['accent_color'],
+            'booking_height_desktop' => (string)$atts['booking_height_desktop'],
+            'booking_height_laptop' => (string)$atts['booking_height_laptop'],
+            'booking_height_tablet' => (string)$atts['booking_height_tablet'],
+            'booking_height_mobile' => (string)$atts['booking_height_mobile'],
         ]);
         $brand_name = sanitize_text_field((string)($atts['brand_name'] ?: $ui_options['brand_name']));
         $privacy_url = esc_url_raw((string)($atts['privacy_url'] ?: $ui_options['privacy_url']));

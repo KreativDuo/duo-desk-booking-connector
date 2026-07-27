@@ -210,6 +210,14 @@
     return true;
   }
 
+  function heightValue(value, fallback) {
+    var height = parseInt(value, 10);
+    if (!height) {
+      height = parseInt(fallback, 10) || 620;
+    }
+    return Math.max(420, Math.min(1400, height));
+  }
+
   function previewStyle(values, skin, defaults) {
     var style = "";
     var colorPairs = [
@@ -240,6 +248,11 @@
       style += cssDecl("--ddb-font", quoteFont(values.body));
       style += cssDecl("--ddb-sans", quoteFont(values.body));
     }
+
+    style += cssDecl("--ddb-booking-max-height-desktop", heightValue(values.heightDesktop, defaults.booking_height_desktop || 860) + "px");
+    style += cssDecl("--ddb-booking-max-height-laptop", heightValue(values.heightLaptop, defaults.booking_height_laptop || 780) + "px");
+    style += cssDecl("--ddb-booking-max-height-tablet", heightValue(values.heightTablet, defaults.booking_height_tablet || 700) + "px");
+    style += cssDecl("--ddb-booking-max-height-mobile", heightValue(values.heightMobile, defaults.booking_height_mobile || 620) + "px");
 
     return style;
   }
@@ -276,10 +289,11 @@
       + '<link rel="stylesheet" href="' + htmlAttr(assets.fontCss || "") + '">'
       + '<link rel="stylesheet" href="' + htmlAttr(assets.coreCss || "") + '">'
       + '<link rel="stylesheet" href="' + htmlAttr(skinAssets.css || "") + '">'
-      + '<style>html,body{margin:0;min-height:100%;background:#f6f7f7;}body{overflow:auto;}.duo-desk-booking{min-height:100vh;}.duo-desk-booking .ddb_widget{min-height:100vh;}</style>'
+      + '<style>html,body{margin:0;min-height:100%;background:#f6f7f7;}body{overflow:auto;}.duo-desk-booking{min-height:100vh;}</style>'
       + '</head><body>'
       + '<div ' + rootAttrs.join(" ") + '>' + template + '</div>'
       + '<script>window.DuoDeskBooking={restUrl:"",labels:{}};function loadLiveData(){return Promise.resolve();}window.__DDB_PREVIEW__=' + scriptSafeJson({ skin: skinKey }) + ';<\/script>'
+      + '<script src="' + htmlAttr(assets.coreJs || "") + '"><\/script>'
       + '<script src="' + htmlAttr(skinAssets.js || "") + '"><\/script>'
       + '</body></html>';
   }
@@ -310,6 +324,10 @@
     var payOnsite = boolDatasetValue(fieldValue("field_ddb_pay_onsite", defaults.pay_onsite ? "1" : "0"));
     var payPaypal = boolDatasetValue(fieldValue("field_ddb_pay_paypal", defaults.pay_paypal ? "1" : "0"));
     var payKlarna = boolDatasetValue(fieldValue("field_ddb_pay_klarna", defaults.pay_klarna ? "1" : "0"));
+    var heightDesktop = fieldValue("field_ddb_booking_height_desktop", defaults.booking_height_desktop || "860");
+    var heightLaptop = fieldValue("field_ddb_booking_height_laptop", defaults.booking_height_laptop || "780");
+    var heightTablet = fieldValue("field_ddb_booking_height_tablet", defaults.booking_height_tablet || "700");
+    var heightMobile = fieldValue("field_ddb_booking_height_mobile", defaults.booking_height_mobile || "620");
 
     frame.dataset.skin = skinKey;
     var iframe = frame.querySelector("[data-preview-iframe]");
@@ -333,7 +351,11 @@
       enableProducts: enableProducts,
       payOnsite: payOnsite,
       payPaypal: payPaypal,
-      payKlarna: payKlarna
+      payKlarna: payKlarna,
+      heightDesktop: heightDesktop,
+      heightLaptop: heightLaptop,
+      heightTablet: heightTablet,
+      heightMobile: heightMobile
     };
     var srcdoc = buildPreviewDocument(values, skin, skinKey);
     if (iframe.dataset.previewSrcdoc === srcdoc) {

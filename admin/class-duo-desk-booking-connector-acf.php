@@ -86,7 +86,7 @@ final class Duo_Desk_Booking_Connector_ACF {
             $this->plugin_name . '-preview-core',
             DUO_DESK_BOOKING_CONNECTOR_URL . 'public/css/booking-core.css',
             [],
-            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.2.0'
+            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.0'
         );
 
         foreach (Duo_Desk_Booking_Connector_Skins::all() as $skin_key => $skin) {
@@ -94,14 +94,14 @@ final class Duo_Desk_Booking_Connector_ACF {
                 $this->plugin_name . '-preview-skin-' . $skin_key,
                 DUO_DESK_BOOKING_CONNECTOR_URL . 'public/skins/' . $skin_key . '/' . $skin_key . '.css',
                 [$this->plugin_name . '-preview-core'],
-                defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.2.0'
+                defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.0'
             );
 
             wp_enqueue_script(
                 $this->plugin_name . '-preview-skin-' . $skin_key,
                 DUO_DESK_BOOKING_CONNECTOR_URL . 'public/skins/' . $skin_key . '/' . $skin_key . '.js',
                 [],
-                defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.2.0',
+                defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.0',
                 true
             );
         }
@@ -110,7 +110,7 @@ final class Duo_Desk_Booking_Connector_ACF {
             $this->plugin_name . '-preview-runtime',
             DUO_DESK_BOOKING_CONNECTOR_URL . 'public/js/booking-core.js',
             [],
-            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.2.0',
+            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.0',
             true
         );
 
@@ -130,14 +130,14 @@ final class Duo_Desk_Booking_Connector_ACF {
             $this->plugin_name . '-admin',
             DUO_DESK_BOOKING_CONNECTOR_URL . 'admin/css/duo-desk-booking-connector-admin.css',
             [],
-            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.2.0'
+            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.0'
         );
 
         wp_enqueue_script(
             $this->plugin_name . '-admin',
             DUO_DESK_BOOKING_CONNECTOR_URL . 'admin/js/duo-desk-booking-connector-admin.js',
             [$this->plugin_name . '-preview-runtime'],
-            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.2.0',
+            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.0',
             true
         );
 
@@ -341,10 +341,11 @@ final class Duo_Desk_Booking_Connector_ACF {
     }
 
     private function preview_assets(): array {
-        $version = defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.2.0';
+        $version = defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.0';
         $assets = [
             'fontCss' => 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Jost:wght@400;500;600;700&family=Karla:wght@400;500;600;700&family=Lato:wght@400;700&family=Marcellus&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
             'coreCss' => DUO_DESK_BOOKING_CONNECTOR_URL . 'public/css/booking-core.css?ver=' . rawurlencode($version),
+            'coreJs' => DUO_DESK_BOOKING_CONNECTOR_URL . 'public/js/booking-core.js?ver=' . rawurlencode($version),
             'skins' => [],
         ];
 
@@ -478,6 +479,16 @@ final class Duo_Desk_Booking_Connector_ACF {
                 'allow_null' => 0,
             ],
             [
+                'key' => 'field_ddb_tab_sizing',
+                'label' => __('Sizing', 'duo-desk-booking'),
+                'type' => 'tab',
+                'placement' => 'top',
+            ],
+            $this->height_field('field_ddb_booking_height_desktop', 'ddb_booking_height_desktop', __('Booking height desktop', 'duo-desk-booking'), $defaults['booking_height_desktop']),
+            $this->height_field('field_ddb_booking_height_laptop', 'ddb_booking_height_laptop', __('Booking height laptop', 'duo-desk-booking'), $defaults['booking_height_laptop']),
+            $this->height_field('field_ddb_booking_height_tablet', 'ddb_booking_height_tablet', __('Booking height tablet', 'duo-desk-booking'), $defaults['booking_height_tablet']),
+            $this->height_field('field_ddb_booking_height_mobile', 'ddb_booking_height_mobile', __('Booking height mobile', 'duo-desk-booking'), $defaults['booking_height_mobile']),
+            [
                 'key' => 'field_ddb_tab_booking',
                 'label' => __('Booking', 'duo-desk-booking'),
                 'type' => 'tab',
@@ -567,6 +578,21 @@ final class Duo_Desk_Booking_Connector_ACF {
             $this->image_field('field_ddb_fallback_category_image', 'ddb_fallback_category_image', __('Category fallback image', 'duo-desk-booking')),
             $this->image_field('field_ddb_fallback_staff_image', 'ddb_fallback_staff_image', __('Staff fallback image', 'duo-desk-booking')),
             $this->image_field('field_ddb_fallback_product_image', 'ddb_fallback_product_image', __('Product fallback image', 'duo-desk-booking')),
+        ];
+    }
+
+    private function height_field(string $key, string $name, string $label, int $default): array {
+        return [
+            'key' => $key,
+            'label' => $label,
+            'name' => $name,
+            'type' => 'number',
+            'default_value' => $default,
+            'min' => 420,
+            'max' => 1400,
+            'step' => 10,
+            'append' => 'px',
+            'instructions' => __('Limits the visible booking widget height. Long lists scroll inside the widget with the custom DUO Desk scrollbar.', 'duo-desk-booking'),
         ];
     }
 

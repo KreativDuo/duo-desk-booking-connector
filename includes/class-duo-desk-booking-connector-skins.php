@@ -114,6 +114,10 @@ final class Duo_Desk_Booking_Connector_Skins {
             'fallback_category_image' => '',
             'fallback_staff_image' => '',
             'fallback_product_image' => '',
+            'booking_height_desktop' => 860,
+            'booking_height_laptop' => 780,
+            'booking_height_tablet' => 700,
+            'booking_height_mobile' => 620,
         ];
     }
 
@@ -150,6 +154,9 @@ final class Duo_Desk_Booking_Connector_Skins {
         $values['body_font'] = sanitize_text_field((string)$values['body_font']);
         $values['language'] = in_array($values['language'], ['de', 'en'], true) ? $values['language'] : 'de';
         $values['currency'] = sanitize_text_field((string)$values['currency']) ?: 'EUR';
+        foreach (['booking_height_desktop', 'booking_height_laptop', 'booking_height_tablet', 'booking_height_mobile'] as $height_key) {
+            $values[$height_key] = self::booking_height_value($values[$height_key], (int)$defaults[$height_key]);
+        }
 
         foreach (['fallback_service_image', 'fallback_category_image', 'fallback_staff_image', 'fallback_product_image'] as $image_key) {
             $values[$image_key] = self::image_url($values[$image_key]);
@@ -199,6 +206,19 @@ final class Duo_Desk_Booking_Connector_Skins {
             }
         }
 
+        $height_map = [
+            'booking_height_desktop' => '--ddb-booking-max-height-desktop',
+            'booking_height_laptop' => '--ddb-booking-max-height-laptop',
+            'booking_height_tablet' => '--ddb-booking-max-height-tablet',
+            'booking_height_mobile' => '--ddb-booking-max-height-mobile',
+        ];
+        $defaults = self::defaults();
+
+        foreach ($height_map as $key => $var_name) {
+            $value = $overrides[$key] ?? ($options[$key] ?? $defaults[$key]);
+            $vars[$var_name] = self::booking_height_value($value, (int)$defaults[$key]) . 'px';
+        }
+
         $style = '';
         foreach ($vars as $name => $value) {
             $style .= $name . ':' . esc_attr($value) . ';';
@@ -215,6 +235,19 @@ final class Duo_Desk_Booking_Connector_Skins {
             return $options[$key];
         }
         return null;
+    }
+
+    private static function booking_height_value($value, int $fallback): int {
+        if (is_array($value)) {
+            $value = $value['size'] ?? $fallback;
+        }
+
+        $height = absint($value);
+        if ($height <= 0) {
+            $height = $fallback;
+        }
+
+        return max(420, min(1400, $height));
     }
 
     private static function option_value_changed(string $key, $value, $default): bool {

@@ -158,6 +158,32 @@ final class Duo_Desk_Elementor_Booking_Widget extends Duo_Desk_Elementor_Booking
         $this->end_controls_section();
 
         $this->register_widget_width_control('{{WRAPPER}}.elementor-widget-duo_desk_booking');
+        $this->register_booking_height_controls();
+    }
+
+    private function register_booking_height_controls(): void {
+        $this->start_controls_section('booking_height_style', [
+            'label' => __('Booking height', 'duo-desk-booking'),
+            'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+        ]);
+
+        foreach ([
+            'booking_height_desktop' => __('Desktop height', 'duo-desk-booking'),
+            'booking_height_laptop' => __('Laptop height', 'duo-desk-booking'),
+            'booking_height_tablet' => __('Tablet height', 'duo-desk-booking'),
+            'booking_height_mobile' => __('Mobile height', 'duo-desk-booking'),
+        ] as $key => $label) {
+            $this->add_control($key, [
+                'label' => $label,
+                'type' => \Elementor\Controls_Manager::NUMBER,
+                'min' => 420,
+                'max' => 1400,
+                'step' => 10,
+                'placeholder' => __('Use global setting', 'duo-desk-booking'),
+            ]);
+        }
+
+        $this->end_controls_section();
     }
 
     protected function render(): void {
@@ -165,7 +191,7 @@ final class Duo_Desk_Elementor_Booking_Widget extends Duo_Desk_Elementor_Booking
         $privacy_url = $this->url_setting($settings['privacy_url'] ?? '');
         $terms_url = $this->url_setting($settings['terms_url'] ?? '');
         echo do_shortcode(sprintf(
-            '[duo_desk_booking instance="%s" skin="%s" services="%s" staff="%s" categories="%s" accent_color="%s" privacy_url="%s" terms_url="%s"]',
+            '[duo_desk_booking instance="%s" skin="%s" services="%s" staff="%s" categories="%s" accent_color="%s" privacy_url="%s" terms_url="%s" booking_height_desktop="%d" booking_height_laptop="%d" booking_height_tablet="%d" booking_height_mobile="%d"]',
             esc_attr((string)($settings['instance'] ?? '')),
             esc_attr((string)($settings['skin'] ?? '')),
             esc_attr((string)($settings['services'] ?? '')),
@@ -173,7 +199,11 @@ final class Duo_Desk_Elementor_Booking_Widget extends Duo_Desk_Elementor_Booking
             esc_attr((string)($settings['categories'] ?? '')),
             esc_attr((string)($settings['accent_color'] ?? '')),
             esc_attr($privacy_url),
-            esc_attr($terms_url)
+            esc_attr($terms_url),
+            absint($settings['booking_height_desktop'] ?? 0),
+            absint($settings['booking_height_laptop'] ?? 0),
+            absint($settings['booking_height_tablet'] ?? 0),
+            absint($settings['booking_height_mobile'] ?? 0)
         ));
     }
 }

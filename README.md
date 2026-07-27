@@ -84,6 +84,7 @@ Global UI options include:
 - payment visibility toggles
 - privacy and terms URLs
 - fallback images for services, categories, staff, and products
+- booking widget height for desktop, laptop, tablet, and mobile
 
 Override order:
 
@@ -122,6 +123,12 @@ Supported booking skins:
 - `boutique`
 
 Common filters such as `services`, `staff`, and `categories` accept comma-separated IDs where supported by the module.
+
+Booking height can be overridden per shortcode when needed:
+
+```text
+[duo_desk_booking instance="mahsid" skin="boutique" booking_height_desktop="860" booking_height_laptop="780" booking_height_tablet="700" booking_height_mobile="620"]
+```
 
 ## Elementor
 
@@ -229,7 +236,7 @@ Keep these in sync for every release:
 - plugin header version in `duo-desk-booking-connector.php`
 - `DUO_DESK_BOOKING_CONNECTOR_VERSION`
 - latest entry in `CHANGELOG.md`
-- Git tag, for example `v0.2.0`
+- Git tag, for example `v0.3.0`
 
 ## Changelog
 
