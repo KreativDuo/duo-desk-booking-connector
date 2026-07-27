@@ -99,6 +99,7 @@
   }
   function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   function moreCategoryText() { return CONFIG.hiddenCategoryCount ? '+ ' + CONFIG.hiddenCategoryCount + ' weitere' : ''; }
+  function visibleSuggestions() { return state.showAllCategories ? (CONFIG.allSuggestions || CONFIG.suggestions) : CONFIG.suggestions; }
 
   function canCover(expert, selIds) {
     if (expert.any) return false;
@@ -154,7 +155,7 @@
     step: 0, query: '', sel: [], prod: [], expert: 0, assign: {},
     monthOff: 0, day: null, time: null, autoSlotApplied: false,
     name: '', email: '', phone: '', pay: null, okPrivacy: false, okTerms: false,
-    done: false, code: '', sheetOpen: false,
+    done: false, code: '', sheetOpen: false, showAllCategories: false,
   };
 
   /* ============================== 4. DOM REFERENCES ============================== */
@@ -283,9 +284,9 @@
     el.suggestionWrap.hidden = !showSuggestions;
 
     if (showSuggestions) {
-      el.suggestions.innerHTML = CONFIG.suggestions.map(label =>
+      el.suggestions.innerHTML = visibleSuggestions().map(label =>
         '<div class="ddb_suggestion-chip" data-action="set-query" data-id="' + escapeHtml(label) + '">' + escapeHtml(label) + '</div>'
-      ).join('') + (CONFIG.hiddenCategoryCount ? '<div class="ddb_suggestion-chip ddb_suggestion-chip-more" data-action="focus-search">' + escapeHtml(moreCategoryText()) + '</div>' : '');
+      ).join('') + (CONFIG.hiddenCategoryCount ? (state.showAllCategories ? '<div class="ddb_suggestion-chip ddb_suggestion-chip-more" data-action="hide-more-categories">Top Kategorien</div>' : '<div class="ddb_suggestion-chip ddb_suggestion-chip-more" data-action="show-more-categories">' + escapeHtml(moreCategoryText()) + '</div>') : '');
       el.popularStrip.innerHTML = CONFIG.services.filter(s => s.pop).map(s => {
         const on = state.sel.includes(s.id);
         return '<div class="ddb_popular-card' + (on ? ' ddb_is-selected' : '') + '" data-action="toggle-service" data-id="' + s.id + '">' +
@@ -480,10 +481,9 @@
         state.step += 1;
         break;
       }
-      case 'set-query': state.query = id; break;
-      case 'focus-search':
-        if (el.search && el.search.focus) el.search.focus();
-        break;
+      case 'set-query': state.query = id; state.showAllCategories = false; break;
+      case 'show-more-categories': state.showAllCategories = true; break;
+      case 'hide-more-categories': state.showAllCategories = false; break;
       case 'clear-query': state.query = ''; el.search.value = ''; break;
       case 'toggle-sheet': state.sheetOpen = !state.sheetOpen; break;
       case 'close-sheet': state.sheetOpen = false; break;
@@ -505,7 +505,7 @@
       case 'toggle-privacy': state.okPrivacy = !state.okPrivacy; break;
       case 'toggle-terms': state.okTerms = !state.okTerms; break;
       case 'restart':
-        Object.assign(state, { step: 0, query: '', sel: [], prod: [], expert: 0, assign: {}, monthOff: 0, day: null, time: null, autoSlotApplied: false, pay: null, okPrivacy: false, okTerms: false, done: false, code: '', sheetOpen: false });
+        Object.assign(state, { step: 0, query: '', sel: [], prod: [], expert: 0, assign: {}, monthOff: 0, day: null, time: null, autoSlotApplied: false, pay: null, okPrivacy: false, okTerms: false, done: false, code: '', sheetOpen: false, showAllCategories: false });
         el.name.value = ''; el.email.value = ''; el.phone.value = ''; el.search.value = '';
         state.name = ''; state.email = ''; state.phone = '';
         el.done.classList.remove('ddb_is-visible');

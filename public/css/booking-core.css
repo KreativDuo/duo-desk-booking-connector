@@ -227,7 +227,7 @@
 
 .duo-desk-booking.duo-desk-booking[data-module="booking"] :is(.ddb-category-card-more, .ddb_cat-tile-more, .ddb_suggestion-chip-more) {
   border-style: dashed;
-  cursor: text;
+  cursor: pointer;
   opacity: 0.82;
 }
 

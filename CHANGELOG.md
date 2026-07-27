@@ -4,6 +4,14 @@ All notable changes to Duo Desk Booking Connector are documented in this file.
 
 The format follows Keep a Changelog principles, and this project uses semantic versioning.
 
+## [0.3.5] - 2026-07-27
+
+### Changed
+
+- The compact "+ weitere" category control now expands the remaining categories instead of focusing the search field.
+- Expanded category views include a "Top Kategorien" control to return to the compact view.
+- Restarting a booking resets category filters back to compact mode.
+
 ## [0.3.4] - 2026-07-27
 
 ### Changed

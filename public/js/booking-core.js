@@ -254,6 +254,7 @@
     this.query = "";
     this.activeCategory = "";
     this.activeQuick = "";
+    this.showAllCategories = false;
     this.services = [];
     this.serviceMap = {};
     this.staff = {};
@@ -496,11 +497,12 @@
         self.activeCategory = "";
         self.query = "";
         self.render();
-      } else if (action && action.dataset.action === "focus-search") {
-        var searchInput = self.root.querySelector(".ddb-search-input");
-        if (searchInput && searchInput.focus) {
-          searchInput.focus();
-        }
+      } else if (action && action.dataset.action === "show-more-categories") {
+        self.showAllCategories = true;
+        self.render();
+      } else if (action && action.dataset.action === "hide-more-categories") {
+        self.showAllCategories = false;
+        self.render();
       } else if (staff) {
         self.staffSelections[staff.dataset.staffService] = parseInt(staff.dataset.staffId, 10) || 0;
         self.selectedSlot = null;
@@ -1055,15 +1057,17 @@
     }
 
     var allCategories = this.categories();
-    var categories = allCategories.slice(0, visibleCategoryLimit());
+    var categories = this.showAllCategories ? allCategories : allCategories.slice(0, visibleCategoryLimit());
     var overflow = allCategories.length - categories.length;
     var services = this.filteredServices();
     var popular = this.services.filter(isTopService).slice(0, 4);
     var categoryCards = categories.map(function (category) {
       return '<button type="button" class="ddb-category-card" data-category="' + escapeHtml(category.title) + '">' + imageHtml(category.image_url || this.fallbacks.category, category.title, "is-category") + '<strong>' + escapeHtml(category.title) + '</strong><span>' + category.count + ' Leistungen</span></button>';
     }, this).join("");
-    if (overflow > 0) {
-      categoryCards += '<button type="button" class="ddb-category-card ddb-category-card-more" data-action="focus-search"><strong>' + escapeHtml(categoryOverflowText(overflow)) + '</strong><span>per Suche finden</span></button>';
+    if (this.showAllCategories && allCategories.length > visibleCategoryLimit()) {
+      categoryCards += '<button type="button" class="ddb-category-card ddb-category-card-more" data-action="hide-more-categories"><strong>Top Kategorien</strong><span>kompakte Ansicht</span></button>';
+    } else if (overflow > 0) {
+      categoryCards += '<button type="button" class="ddb-category-card ddb-category-card-more" data-action="show-more-categories"><strong>' + escapeHtml(categoryOverflowText(overflow)) + '</strong><span>alle anzeigen</span></button>';
     }
     return [
       '<section class="ddb-search"><span>Suche</span><input class="ddb-search-input" type="search" value="' + escapeHtml(this.query) + '" placeholder="Leistung suchen"></section>',
@@ -1075,11 +1079,13 @@
 
   BookingWidget.prototype.renderLilacServices = function () {
     var allCategories = this.categories();
-    var categories = allCategories.slice(0, visibleCategoryLimit());
+    var categories = this.showAllCategories ? allCategories : allCategories.slice(0, visibleCategoryLimit());
     var overflow = allCategories.length - categories.length;
     var categoryCards = categories.map(this.categoryTileHtml, this).join("");
-    if (overflow > 0) {
-      categoryCards += '<button type="button" class="ddb-category-card ddb-category-card-lilac ddb-category-card-more" data-action="focus-search"><strong>' + escapeHtml(categoryOverflowText(overflow)) + '</strong><span>per Suche finden</span></button>';
+    if (this.showAllCategories && allCategories.length > visibleCategoryLimit()) {
+      categoryCards += '<button type="button" class="ddb-category-card ddb-category-card-lilac ddb-category-card-more" data-action="hide-more-categories"><strong>Top Kategorien</strong><span>kompakte Ansicht</span></button>';
+    } else if (overflow > 0) {
+      categoryCards += '<button type="button" class="ddb-category-card ddb-category-card-lilac ddb-category-card-more" data-action="show-more-categories"><strong>' + escapeHtml(categoryOverflowText(overflow)) + '</strong><span>alle anzeigen</span></button>';
     }
     var services = this.filteredServices();
     var popular = this.services.filter(isTopService).slice(0, 4);
@@ -1281,13 +1287,15 @@
   };
   BookingWidget.prototype.renderBoutiqueServices = function () {
     var allCategories = this.categories();
-    var categories = allCategories.slice(0, visibleCategoryLimit());
+    var categories = this.showAllCategories ? allCategories : allCategories.slice(0, visibleCategoryLimit());
     var overflow = allCategories.length - categories.length;
     var services = this.filteredServices();
     var popular = this.services.filter(isTopService).slice(0, 4);
     var categoryCards = categories.map(this.boutiqueCategoryHtml, this).join("");
-    if (overflow > 0) {
-      categoryCards += '<button type="button" class="ddb-boutique-category-card ddb-category-card-more" data-action="focus-search"><strong>' + escapeHtml(categoryOverflowText(overflow)) + '</strong><span>per Suche finden</span></button>';
+    if (this.showAllCategories && allCategories.length > visibleCategoryLimit()) {
+      categoryCards += '<button type="button" class="ddb-boutique-category-card ddb-category-card-more" data-action="hide-more-categories"><strong>Top Kategorien</strong><span>kompakte Ansicht</span></button>';
+    } else if (overflow > 0) {
+      categoryCards += '<button type="button" class="ddb-boutique-category-card ddb-category-card-more" data-action="show-more-categories"><strong>' + escapeHtml(categoryOverflowText(overflow)) + '</strong><span>alle anzeigen</span></button>';
     }
     var isResult = !!(this.query || this.activeCategory || this.activeQuick);
     var resultTitle = this.activeQuick ? quickFilterLabel(this.activeQuick) : (this.activeCategory || "Suchergebnisse");
@@ -2017,6 +2025,7 @@
     this.step = 0;
     this.activeCategory = null;
     this.activeQuick = "";
+    this.showAllCategories = false;
     this.query = "";
     this.selectedServices = [];
     this.selectedProducts = [];
@@ -3407,6 +3416,9 @@
       }
       config.visibleCats = categoryList.slice(0, visibleCategoryLimit());
       config.hiddenCategoryCount = Math.max(0, categoryList.length - config.visibleCats.length);
+      config.allSuggestions = categoryList.map(function (category) {
+        return category.name || category.id || "";
+      }).filter(Boolean);
       if (Array.isArray(config.suggestions)) {
         config.suggestions = config.visibleCats.map(function (category) {
           return category.name || category.id || "";

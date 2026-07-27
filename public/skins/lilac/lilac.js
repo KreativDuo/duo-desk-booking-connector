@@ -103,7 +103,7 @@
   }
   function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   function catName(id) { const c = CONFIG.cats.find(c => c.id === id); return c ? c.name : ''; }
-  function visibleCats() { return CONFIG.visibleCats || CONFIG.cats; }
+  function visibleCats() { return state.showAllCategories ? CONFIG.cats : (CONFIG.visibleCats || CONFIG.cats); }
   function moreCategoryText() { return CONFIG.hiddenCategoryCount ? '+ ' + CONFIG.hiddenCategoryCount + ' weitere' : ''; }
   function highlightMatch(text, q) {
     if (!q) return escapeHtml(text);
@@ -138,7 +138,7 @@
   const state = {
     step: 0, cat: null, query: '', sel: [], prod: [], expert: 0, dateIdx: 0, time: null, autoSlotApplied: false,
     name: '', email: '', phone: '', pay: null, okPrivacy: false, okTerms: false,
-    done: false, code: '', sheetOpen: false,
+    done: false, code: '', sheetOpen: false, showAllCategories: false,
   };
   const dates = getDates();
 
@@ -278,7 +278,7 @@
         return '<div class="ddb_cat-tile" data-action="select-cat" data-id="' + c.id + '">' +
           '<div class="ddb_cat-icon">' + c.name[0] + '</div>' +
           '<div class="ddb_cat-name">' + escapeHtml(c.name) + '</div><div class="ddb_cat-count">' + n + ' Leistungen</div></div>';
-      }).join('') + (CONFIG.hiddenCategoryCount ? '<div class="ddb_cat-tile ddb_cat-tile-more" data-action="focus-search"><div class="ddb_cat-icon">+</div><div class="ddb_cat-name">' + escapeHtml(moreCategoryText()) + '</div><div class="ddb_cat-count">per Suche finden</div></div>' : '');
+      }).join('') + (CONFIG.hiddenCategoryCount ? (state.showAllCategories ? '<div class="ddb_cat-tile ddb_cat-tile-more" data-action="hide-more-categories"><div class="ddb_cat-icon">←</div><div class="ddb_cat-name">Top Kategorien</div><div class="ddb_cat-count">kompakte Ansicht</div></div>' : '<div class="ddb_cat-tile ddb_cat-tile-more" data-action="show-more-categories"><div class="ddb_cat-icon">+</div><div class="ddb_cat-name">' + escapeHtml(moreCategoryText()) + '</div><div class="ddb_cat-count">alle anzeigen</div></div>') : '');
     } else {
       el.catServiceList.innerHTML = CONFIG.services.filter(s => s.cat === state.cat).map(s => {
         const on = state.sel.includes(s.id);
@@ -413,10 +413,9 @@
         state.step += 1;
         break;
       }
-      case 'select-cat': state.cat = id; break;
-      case 'focus-search':
-        if (el.search && el.search.focus) el.search.focus();
-        break;
+      case 'select-cat': state.cat = id; state.showAllCategories = false; break;
+      case 'show-more-categories': state.showAllCategories = true; break;
+      case 'hide-more-categories': state.showAllCategories = false; break;
       case 'clear-cat': state.cat = null; break;
       case 'clear-query': state.query = ''; el.search.value = ''; break;
       case 'toggle-service': toggleInArray(state.sel, id); state.time = null; state.autoSlotApplied = false; break;
@@ -435,7 +434,7 @@
       case 'toggle-privacy': state.okPrivacy = !state.okPrivacy; break;
       case 'toggle-terms': state.okTerms = !state.okTerms; break;
       case 'restart':
-        Object.assign(state, { step: 0, cat: null, query: '', sel: [], prod: [], expert: 0, dateIdx: 0, time: null, autoSlotApplied: false, pay: null, okPrivacy: false, okTerms: false, done: false, code: '', sheetOpen: false });
+        Object.assign(state, { step: 0, cat: null, query: '', sel: [], prod: [], expert: 0, dateIdx: 0, time: null, autoSlotApplied: false, pay: null, okPrivacy: false, okTerms: false, done: false, code: '', sheetOpen: false, showAllCategories: false });
         el.name.value = ''; el.email.value = ''; el.phone.value = ''; el.search.value = '';
         state.name = ''; state.email = ''; state.phone = '';
         el.done.classList.remove('ddb_is-visible');
