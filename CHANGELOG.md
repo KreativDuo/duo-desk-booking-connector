@@ -4,6 +4,12 @@ All notable changes to Duo Desk Booking Connector are documented in this file.
 
 The format follows Keep a Changelog principles, and this project uses semantic versioning.
 
+## [0.3.2] - 2026-07-27
+
+### Fixed
+
+- Added a dedicated gutter for custom service scrollbars so rails no longer overlap service titles, durations, or prices.
+
 ## [0.3.1] - 2026-07-27
 
 ### Changed

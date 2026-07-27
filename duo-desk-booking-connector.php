@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Duo Desk Booking Connector
  * Description: Native WordPress and Elementor booking widgets for live BeautyBooking instances.
- * Version: 0.3.1
+ * Version: 0.3.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Kreativ Duo
@@ -13,7 +13,7 @@
 
 defined('ABSPATH') || exit;
 
-define('DUO_DESK_BOOKING_CONNECTOR_VERSION', '0.3.1');
+define('DUO_DESK_BOOKING_CONNECTOR_VERSION', '0.3.2');
 define('DUO_DESK_BOOKING_CONNECTOR_FILE', __FILE__);
 define('DUO_DESK_BOOKING_CONNECTOR_PATH', plugin_dir_path(__FILE__));
 define('DUO_DESK_BOOKING_CONNECTOR_URL', plugin_dir_url(__FILE__));

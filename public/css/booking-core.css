@@ -210,11 +210,15 @@
 }
 
 .duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_service-scroll {
+  --ddb-scrollbar-gutter: 32px;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 12px;
-  margin-right: -12px;
+  padding-right: var(--ddb-scrollbar-gutter);
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_service-scroll.ddb-js-scroll {
+  scrollbar-gutter: stable;
 }
 
 .duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_service-scroll > [hidden] {
@@ -231,7 +235,7 @@
   opacity: 0;
   pointer-events: auto;
   position: absolute;
-  right: 8px;
+  right: 10px;
   top: 12px;
   transition: opacity 0.18s ease;
   width: 5px;
