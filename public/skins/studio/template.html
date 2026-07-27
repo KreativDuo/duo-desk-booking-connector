@@ -1,0 +1,177 @@
+<div class="ddb_widget" id="ddbWidget">
+
+  <!-- ===================== BUCHUNGSSTRECKE ===================== -->
+  <div class="ddb_booking" id="ddbBooking">
+    <div class="ddb_layout">
+
+      <div class="ddb_main">
+        <div class="ddb_scroll">
+
+          <!-- Kopfzeile -->
+          <header class="ddb_header">
+            <div class="ddb_header-row">
+              <h1 class="ddb_title">Termin buchen</h1>
+              <div class="ddb_brand">Werkraum</div>
+            </div>
+            <p class="ddb_subtitle">Alles auf einer Seite — kein Hin und Her.</p>
+          </header>
+
+          <!-- 01 · Leistung -->
+          <div class="ddb_section-head">
+            <div class="ddb_section-num">01</div>
+            <h2 class="ddb_section-title">Leistung</h2>
+            <div class="ddb_section-rule"></div>
+          </div>
+          <div class="ddb_search-row">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" class="ddb_search-icon"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.7"></circle><line x1="14.2" y1="14.2" x2="18.3" y2="18.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></line></svg>
+            <input class="ddb_search-input" id="ddbSearch" type="text" placeholder="Leistung suchen …">
+            <div class="ddb_search-clear" id="ddbSearchClear" data-action="clear-query" hidden>✕</div>
+          </div>
+          <div class="ddb_strip" id="ddbPopularStrip"></div>
+          <div class="ddb_service-grid" id="ddbServiceGrid"></div>
+          <div class="ddb_no-results" id="ddbNoResults" hidden>
+            <div class="ddb_no-results-title">Keine Treffer</div>
+            <div class="ddb_no-results-sub">Versuch es mit einem anderen Begriff.</div>
+          </div>
+
+          <!-- 02 · Expert:in -->
+          <div class="ddb_section-head">
+            <div class="ddb_section-num">02</div>
+            <h2 class="ddb_section-title">Expert:in</h2>
+            <div class="ddb_section-rule"></div>
+          </div>
+          <div class="ddb_strip ddb_strip--experts" id="ddbExpertStrip"></div>
+          <div id="ddbConflictPanel"></div>
+
+          <!-- 03 · Termin -->
+          <div class="ddb_section-head">
+            <div class="ddb_section-num">03</div>
+            <h2 class="ddb_section-title">Termin</h2>
+            <div class="ddb_section-rule"></div>
+          </div>
+          <div class="ddb_next-free" id="ddbNextFree">
+            <div class="ddb_next-free-text">
+              <div class="ddb_next-free-label">Nächster freier Termin</div>
+              <div class="ddb_next-free-value" id="ddbNextFreeValue">—</div>
+            </div>
+            <div class="ddb_next-free-cta">Übernehmen →</div>
+          </div>
+          <div class="ddb_strip ddb_strip--dates" id="ddbDateStrip"></div>
+          <div class="ddb_time-grid" id="ddbTimeGrid"></div>
+
+          <!-- 04 · Produkte -->
+          <div class="ddb_section-head">
+            <div class="ddb_section-num">04</div>
+            <h2 class="ddb_section-title">Produkte dazu (optional)</h2>
+            <div class="ddb_section-rule"></div>
+          </div>
+          <div class="ddb_prod-grid" id="ddbProductGrid"></div>
+
+          <!-- 05 · Kontaktdaten -->
+          <div class="ddb_section-head">
+            <div class="ddb_section-num">05</div>
+            <h2 class="ddb_section-title">Deine Daten</h2>
+            <div class="ddb_section-rule"></div>
+          </div>
+          <div class="ddb_form">
+            <input class="ddb_input" id="ddbName" type="text" placeholder="Vor- und Nachname *" autocomplete="name">
+            <div class="ddb_input-row">
+              <input class="ddb_input" id="ddbEmail" type="email" placeholder="E-Mail-Adresse *" autocomplete="email">
+              <input class="ddb_input" id="ddbPhone" type="tel" placeholder="Telefon (optional)" autocomplete="tel">
+            </div>
+          </div>
+
+          <!-- 06 · Bezahlung -->
+          <div class="ddb_section-head">
+            <div class="ddb_section-num">06</div>
+            <h2 class="ddb_section-title">Bezahlung</h2>
+            <div class="ddb_section-rule"></div>
+          </div>
+          <div class="ddb_pay-grid" id="ddbPayGrid"></div>
+
+          <!-- Einwilligungen -->
+          <div class="ddb_consent">
+            <div class="ddb_consent-row" data-action="toggle-privacy">
+              <div class="ddb_consent-box" id="ddbPrivacyBox"></div>
+              <div class="ddb_consent-text">Ich bin mit der Verarbeitung meiner Daten gemäß der <span class="ddb_consent-link">Datenschutzerklärung</span> einverstanden. *</div>
+            </div>
+            <div class="ddb_consent-row" data-action="toggle-terms">
+              <div class="ddb_consent-box" id="ddbTermsBox"></div>
+              <div class="ddb_consent-text">Ich habe die <span class="ddb_consent-link">AGB</span> gelesen und akzeptiere diese. *</div>
+            </div>
+          </div>
+
+          <!-- Zusammenfassung — nur mobil sichtbar (siehe CSS) -->
+          <div class="ddb_summary-mobile">
+            <div class="ddb_section-head">
+              <div class="ddb_section-num">07</div>
+              <h2 class="ddb_section-title">Übersicht</h2>
+              <div class="ddb_section-rule"></div>
+            </div>
+            <div class="ddb_summary-box" id="ddbSummaryMobile"></div>
+          </div>
+
+        </div>
+
+        <!-- Fixe CTA-Leiste — nur mobil sichtbar -->
+        <footer class="ddb_footer">
+          <div class="ddb_footer-text" data-action="toggle-sheet">
+            <div class="ddb_footer-total" id="ddbFooterTotal">Noch leer</div>
+            <div class="ddb_footer-hint" id="ddbFooterHint">Leistung fehlt noch</div>
+          </div>
+          <div class="ddb_footer-chevron" id="ddbFooterChevron" data-action="toggle-sheet">︿</div>
+          <button class="ddb_cta" id="ddbBookBtnMobile" type="button" disabled>Jetzt buchen</button>
+        </footer>
+      </div>
+
+      <!-- Seitenleiste — nur Desktop sichtbar -->
+      <aside class="ddb_sidebar">
+        <div class="ddb_sidebar-card">
+          <div class="ddb_sidebar-label">Übersicht</div>
+          <div class="ddb_sidebar-body" id="ddbSummarySide"></div>
+          <div class="ddb_sidebar-total-row">
+            <div class="ddb_sidebar-total-label" id="ddbSideTotalLabel">Gesamt</div>
+            <div class="ddb_sidebar-total-value" id="ddbSideTotalValue">kostenlos</div>
+          </div>
+          <button class="ddb_cta ddb_cta--side" id="ddbBookBtnSide" type="button" disabled>Jetzt buchen</button>
+          <div class="ddb_sidebar-hint" id="ddbSideHint">Leistung fehlt noch</div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <div class="ddb_sheet-backdrop" id="ddbSheetBackdrop" data-action="close-sheet"></div>
+  <div class="ddb_sheet" id="ddbSheet">
+    <div class="ddb_sheet-handle-row" data-action="close-sheet">
+      <div class="ddb_sheet-handle"></div>
+    </div>
+    <div class="ddb_sheet-header">
+      <div class="ddb_sidebar-label">Übersicht</div>
+      <div class="ddb_sheet-close" data-action="close-sheet">✕</div>
+    </div>
+    <div class="ddb_sheet-body" id="ddbSheetBody"></div>
+    <div class="ddb_sheet-total-row">
+      <div class="ddb_sidebar-total-label" id="ddbSheetTotalLabel">Gesamt</div>
+      <div class="ddb_sheet-total-value" id="ddbSheetTotalValue">kostenlos</div>
+    </div>
+  </div>
+
+  <!-- ===================== BESTÄTIGUNG ===================== -->
+  <div class="ddb_done" id="ddbDone" hidden>
+    <div class="ddb_done-circle">✓</div>
+    <h2 class="ddb_done-title">Gebucht. Bis bald!</h2>
+    <p class="ddb_done-desc">Wir haben alle Details an <span class="ddb_done-email" id="ddbDoneEmail"></span> geschickt.</p>
+    <div class="ddb_done-card">
+      <div class="ddb_done-when" id="ddbDoneWhen"></div>
+      <div class="ddb_done-services" id="ddbDoneServices"></div>
+      <div class="ddb_done-divider"></div>
+      <div class="ddb_done-row"><span>Buchungscode</span><span class="ddb_done-strong" id="ddbDoneCode"></span></div>
+      <div class="ddb_done-row"><span>Zahlung</span><span class="ddb_done-strong" id="ddbDonePay"></span></div>
+      <div class="ddb_done-row"><span>Gesamt</span><span class="ddb_done-strong" id="ddbDoneTotal"></span></div>
+      <div class="ddb_done-note" id="ddbDoneNote"></div>
+    </div>
+    <button class="ddb_restart" id="ddbRestartBtn" type="button">Weitere Buchung</button>
+  </div>
+
+</div>

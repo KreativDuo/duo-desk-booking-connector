@@ -1,0 +1,191 @@
+<div class="ddb_widget" id="ddbWidget">
+  <div class="ddb_content-col">
+
+    <!-- Mobil-Kopfzeile -->
+    <header class="ddb_header-mobile" id="ddbHeaderMobile">
+      <button class="ddb_back-circle" type="button" data-action="back">‹</button>
+      <div class="ddb_header-title" id="ddbHeaderTitle">Leistung wählen</div>
+      <div class="ddb_header-spacer"></div>
+    </header>
+
+    <!-- Desktop-Kopfzeile -->
+    <header class="ddb_header-desktop" id="ddbHeaderDesktop">
+      <div class="ddb_salon-avatar"></div>
+      <div class="ddb_salon-info">
+        <div class="ddb_salon-name">Aline Silva Salon</div>
+        <div class="ddb_salon-sub">Online Termin buchen · 123 Maple Street, Los Angeles</div>
+      </div>
+      <div class="ddb_back-link" data-action="back">‹ Zurück</div>
+    </header>
+
+    <!-- Fortschritt -->
+    <div class="ddb_progress-wrap" id="ddbProgressWrap">
+      <div class="ddb_progress-segments" id="ddbSegments"></div>
+      <div class="ddb_progress-caption" id="ddbCaption"></div>
+    </div>
+
+    <div class="ddb_body" id="ddbBody">
+
+      <!-- Schritt 0 · Leistung -->
+      <section class="ddb_step" id="ddbStep0">
+        <div class="ddb_search-row">
+          <svg width="18" height="18" viewBox="0 0 19 19" fill="none" class="ddb_search-icon"><circle cx="8.2" cy="8.2" r="6.3" stroke="#A69C8B" stroke-width="1.6"></circle><line x1="12.9" y1="12.9" x2="16.6" y2="16.6" stroke="#A69C8B" stroke-width="1.6" stroke-linecap="round"></line></svg>
+          <input class="ddb_search-input" id="ddbQuery" type="text" placeholder="Leistung suchen, z. B. Balayage">
+        </div>
+
+        <div id="ddbResultsBlock" hidden>
+          <div class="ddb_back-to-overview" data-action="clear-filters">‹ Übersicht</div>
+          <div class="ddb_result-title" id="ddbResultTitle"></div>
+          <div class="ddb_result-count" id="ddbResultCount"></div>
+          <div class="ddb_service-grid" id="ddbResultGrid"></div>
+          <div class="ddb_no-results" id="ddbNoResults" hidden>
+            <div class="ddb_no-results-title">Keine Treffer</div>
+            <div class="ddb_no-results-sub">Versuch einen anderen Suchbegriff oder wähl eine Kategorie.</div>
+          </div>
+        </div>
+
+        <div id="ddbEntryBlock">
+          <div class="ddb_quick-row" id="ddbQuickRow"></div>
+          <div class="ddb_section-title">Wonach suchst du?</div>
+          <div class="ddb_cat-grid" id="ddbCatGrid"></div>
+          <div class="ddb_section-title ddb_section-title--spaced">Beliebte Leistungen</div>
+          <div class="ddb_service-grid" id="ddbTopGrid"></div>
+        </div>
+      </section>
+
+      <!-- Schritt 1 · Experte -->
+      <section class="ddb_step" id="ddbStep1" hidden>
+        <div class="ddb_section-title">Wer verwöhnt dich?</div>
+        <div class="ddb_section-sub">Wähle eine Expertin – oder überlass uns die Wahl.</div>
+        <div class="ddb_staff-grid" id="ddbStaffGrid"></div>
+      </section>
+
+      <!-- Schritt 2 · Termin -->
+      <section class="ddb_step" id="ddbStep2" hidden>
+        <div class="ddb_section-title">Wann passt es dir?</div>
+        <div class="ddb_earliest" data-action="earliest">
+          <div class="ddb_earliest-icon">→</div>
+          <div class="ddb_earliest-text">
+            <div class="ddb_earliest-title">Frühester Termin</div>
+            <div class="ddb_earliest-sub" id="ddbEarliestLabel"></div>
+          </div>
+          <span class="ddb_earliest-arrow">›</span>
+        </div>
+        <div class="ddb_cal-card">
+          <div class="ddb_cal-head">
+            <div class="ddb_cal-month">Dez 2025</div>
+            <div class="ddb_cal-nav-group"><span class="ddb_cal-nav">‹</span><span class="ddb_cal-nav">›</span></div>
+          </div>
+          <div class="ddb_cal-weekdays"><span>SO</span><span>MO</span><span>DI</span><span>MI</span><span>DO</span><span>FR</span><span>SA</span></div>
+          <div class="ddb_cal-grid" id="ddbCalGrid"></div>
+        </div>
+        <div class="ddb_section-title ddb_section-title--sm">Uhrzeit</div>
+        <div class="ddb_time-grid" id="ddbTimeGrid"></div>
+        <div class="ddb_no-date" id="ddbNoDate">Bitte wähle zuerst ein Datum.</div>
+      </section>
+
+      <!-- Schritt 3 · Produkte -->
+      <section class="ddb_step" id="ddbStep3" hidden>
+        <div class="ddb_section-title">Passend zu deiner Buchung</div>
+        <div class="ddb_section-sub">Ergänze deinen Termin mit Pflegeprodukten – ganz optional.</div>
+        <div class="ddb_service-grid" id="ddbCrossSellGrid"></div>
+        <div class="ddb_no-date" id="ddbNoCrossSell" hidden>Für deine Auswahl haben wir aktuell keine passenden Produkte.</div>
+      </section>
+
+      <!-- Schritt 4 · Kontaktdaten -->
+      <section class="ddb_step" id="ddbStep4" hidden>
+        <div class="ddb_section-title">Deine Kontaktdaten</div>
+        <div class="ddb_section-sub ddb_section-sub--tight">Damit wir deinen Termin bestätigen können.</div>
+        <div class="ddb_login-link" data-action="login-demo">Bereits Kundin? Anmelden</div>
+        <div class="ddb_form-grid" id="ddbFormGrid">
+          <div class="ddb_field">
+            <label class="ddb_label">Vollständiger Name</label>
+            <input class="ddb_input" id="ddbName" type="text" placeholder="Vor- und Nachname" autocomplete="name">
+          </div>
+          <div class="ddb_field">
+            <label class="ddb_label">E-Mail</label>
+            <input class="ddb_input" id="ddbEmail" type="email" placeholder="name@email.de" autocomplete="email">
+          </div>
+          <div class="ddb_field">
+            <label class="ddb_label">Telefon</label>
+            <input class="ddb_input" id="ddbPhone" type="tel" placeholder="+49 …" autocomplete="tel">
+          </div>
+          <div class="ddb_field ddb_field--notes">
+            <label class="ddb_label">Notiz (optional)</label>
+            <textarea class="ddb_textarea" id="ddbNotes" rows="3" placeholder="Wünsche, Allergien, Anmerkungen …"></textarea>
+          </div>
+        </div>
+        <div class="ddb_consent-row" data-action="toggle-consent">
+          <div class="ddb_consent-box" id="ddbConsentBox"></div>
+          <div class="ddb_consent-text">Ich akzeptiere die AGB und die Datenschutzerklärung und stimme der Kontaktaufnahme zur Terminbestätigung zu.</div>
+        </div>
+      </section>
+
+      <!-- Schritt 5 · Prüfen & buchen -->
+      <section class="ddb_step" id="ddbStep5" hidden>
+        <div class="ddb_review-salon-card">
+          <div class="ddb_review-salon-avatar"></div>
+          <div class="ddb_review-salon-info">
+            <div class="ddb_review-salon-name">Aline Silva Salon</div>
+            <div class="ddb_review-salon-addr">123 Maple Street, Los Angeles</div>
+            <div class="ddb_review-salon-rating">★ 4.9 <span class="ddb_muted">(2.325+ Bewertungen)</span></div>
+          </div>
+        </div>
+        <div class="ddb_card">
+          <div class="ddb_card-title">Buchungsdetails</div>
+          <div class="ddb_kv-list" id="ddbBookingRows"></div>
+        </div>
+        <div class="ddb_card">
+          <div class="ddb_card-title">Zahlungsart</div>
+          <div class="ddb_pay-list" id="ddbPayList"></div>
+        </div>
+        <div class="ddb_card">
+          <div class="ddb_card-title">Gutschein</div>
+          <div class="ddb_voucher-row">
+            <input class="ddb_input ddb_input--voucher" id="ddbVoucher" type="text" placeholder="Code eingeben (z. B. WELCOME10)">
+            <button class="ddb_voucher-btn" id="ddbVoucherBtn" type="button" data-action="apply-voucher">Einlösen</button>
+          </div>
+          <div class="ddb_voucher-msg" id="ddbVoucherMsg" hidden></div>
+        </div>
+        <div class="ddb_card">
+          <div class="ddb_card-title">Preisübersicht</div>
+          <div class="ddb_kv-list" id="ddbPricingRows"></div>
+        </div>
+        <p class="ddb_fineprint">Die Verfügbarkeit wird beim Buchen final geprüft. Es entstehen noch keine Kosten.</p>
+      </section>
+
+      <!-- Schritt 6 · Bestätigung -->
+      <section class="ddb_step" id="ddbStep6" hidden>
+        <div class="ddb_confirm-wrap">
+          <div class="ddb_confirm-ring"><div class="ddb_confirm-check">✓</div></div>
+          <div class="ddb_confirm-title">Buchung bestätigt</div>
+          <div class="ddb_confirm-desc">Wir freuen uns auf dich. Eine Bestätigung wurde an deine E-Mail gesendet.</div>
+          <div class="ddb_confirm-code">Buchung #DD-2025-0428</div>
+        </div>
+        <div class="ddb_card">
+          <div class="ddb_kv-list" id="ddbDoneRows"></div>
+          <div class="ddb_done-divider"></div>
+          <div class="ddb_done-total-row"><span>Gesamt</span><span class="ddb_done-total-value" id="ddbDoneTotal"></span></div>
+        </div>
+        <div class="ddb_confirm-actions">
+          <button class="ddb_pill-btn ddb_pill-btn--primary" id="ddbRestartBtn" type="button">Neue Buchung starten</button>
+          <button class="ddb_pill-btn ddb_pill-btn--secondary" type="button">Zum Kalender hinzufügen</button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Fußleiste -->
+    <footer class="ddb_footer" id="ddbFooter">
+      <div class="ddb_footer-summary" id="ddbFooterSummary" hidden>
+        <div>
+          <div class="ddb_summary-left" id="ddbSummaryLeft"></div>
+          <div class="ddb_summary-right" id="ddbSummaryRight"></div>
+        </div>
+        <div class="ddb_summary-clear" id="ddbSummaryClear" data-action="clear-selection" hidden>leeren</div>
+      </div>
+      <button class="ddb_cta" id="ddbCta" type="button" data-action="cta"></button>
+    </footer>
+
+  </div>
+</div>

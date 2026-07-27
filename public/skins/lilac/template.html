@@ -1,0 +1,172 @@
+<div class="ddb_widget" id="ddbWidget">
+
+  <div class="ddb_booking" id="ddbBooking">
+    <div class="ddb_layout">
+
+      <div class="ddb_main">
+        <div class="ddb_scroll">
+
+          <header class="ddb_header">
+            <div class="ddb_header-row">
+              <div class="ddb_back" id="ddbBack" data-action="back">‹</div>
+              <div class="ddb_header-text">
+                <div class="ddb_brand">Studio Lumen</div>
+                <h1 class="ddb_step-title" id="ddbStepTitle">Leistung wählen</h1>
+              </div>
+              <div class="ddb_step-badge" id="ddbStepBadge">1 / 5</div>
+            </div>
+            <div class="ddb_progress-track"><div class="ddb_progress-fill" id="ddbProgressFill"></div></div>
+          </header>
+
+          <!-- Schritt 0 · Leistung -->
+          <section class="ddb_step" id="ddbStep0">
+            <div class="ddb_search-row">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" class="ddb_search-icon"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.7"></circle><line x1="14.2" y1="14.2" x2="18.3" y2="18.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></line></svg>
+              <input class="ddb_search-input" id="ddbSearch" type="text" placeholder="Leistung suchen …">
+              <div class="ddb_search-clear" id="ddbSearchClear" data-action="clear-query" hidden>✕</div>
+            </div>
+            <div id="ddbCatsBlock">
+              <div class="ddb_kicker">Oft gebucht</div>
+              <div class="ddb_strip" id="ddbPopularStrip"></div>
+              <div class="ddb_kicker ddb_kicker--spaced">Alle Kategorien</div>
+              <div class="ddb_cat-grid" id="ddbCatGrid"></div>
+            </div>
+            <div id="ddbServicesBlock" hidden>
+              <div class="ddb_link" data-action="clear-cat">‹ Alle Kategorien</div>
+              <div class="ddb_service-list" id="ddbCatServiceList"></div>
+            </div>
+            <div id="ddbSearchResults" hidden>
+              <div class="ddb_service-list" id="ddbSearchList"></div>
+              <div class="ddb_no-results" id="ddbNoResults" hidden>
+                <div class="ddb_no-results-title">Keine Treffer</div>
+                <div class="ddb_no-results-sub">Versuch es mit einem anderen Begriff.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Schritt 1 · Expert:in -->
+          <section class="ddb_step" id="ddbStep1" hidden>
+            <div class="ddb_expert-list" id="ddbExpertList"></div>
+          </section>
+
+          <!-- Schritt 2 · Termin -->
+          <section class="ddb_step" id="ddbStep2" hidden>
+            <div class="ddb_next-free" data-action="apply-next-free">
+              <div class="ddb_next-free-text">
+                <div class="ddb_kicker-inv">Nächster freier Termin</div>
+                <div class="ddb_next-free-value" id="ddbNextFreeValue"></div>
+                <div class="ddb_next-free-hint">Basierend auf deiner Auswahl – Kalender wird vorausgefüllt</div>
+              </div>
+              <div class="ddb_next-free-arrow">→</div>
+            </div>
+            <div class="ddb_strip ddb_strip--dates" id="ddbDateStrip"></div>
+            <div id="ddbTimeSections"></div>
+          </section>
+
+          <!-- Schritt 3 · Produkte -->
+          <section class="ddb_step" id="ddbStep3" hidden>
+            <p class="ddb_products-intro">Optional — nimm etwas mit nach Hause oder überspringe den Schritt einfach.</p>
+            <div class="ddb_prod-grid" id="ddbProductGrid"></div>
+          </section>
+
+          <!-- Schritt 4 · Kontakt -->
+          <section class="ddb_step" id="ddbStep4" hidden>
+            <div class="ddb_form">
+              <div class="ddb_field">
+                <div class="ddb_label">Vor- und Nachname *</div>
+                <input class="ddb_input" id="ddbName" type="text" placeholder="Alex Muster" autocomplete="name">
+              </div>
+              <div class="ddb_field">
+                <div class="ddb_label">E-Mail-Adresse *</div>
+                <input class="ddb_input" id="ddbEmail" type="email" placeholder="name@mail.de" autocomplete="email">
+              </div>
+              <div class="ddb_field">
+                <div class="ddb_label">Telefon (optional)</div>
+                <input class="ddb_input" id="ddbPhone" type="tel" placeholder="+49 …" autocomplete="tel">
+              </div>
+              <div class="ddb_field">
+                <div class="ddb_label">Bezahlung</div>
+                <div class="ddb_pay-list" id="ddbPayList"></div>
+              </div>
+              <div class="ddb_consent">
+                <div class="ddb_consent-row" data-action="toggle-privacy">
+                  <div class="ddb_consent-box" id="ddbPrivacyBox"></div>
+                  <div class="ddb_consent-text">Ich bin mit der Verarbeitung meiner Daten gemäß der <span class="ddb_consent-link">Datenschutzerklärung</span> einverstanden. *</div>
+                </div>
+                <div class="ddb_consent-row" data-action="toggle-terms">
+                  <div class="ddb_consent-box" id="ddbTermsBox"></div>
+                  <div class="ddb_consent-text">Ich habe die <span class="ddb_consent-link">AGB</span> gelesen und akzeptiere diese. *</div>
+                </div>
+              </div>
+              <div class="ddb_summary-mobile" id="ddbSummaryMobile"></div>
+              <p class="ddb_cancel-note">Kostenlose Stornierung bis 24 Std. vor dem Termin.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <footer class="ddb_footer">
+          <div class="ddb_footer-text" data-action="toggle-sheet">
+            <div class="ddb_footer-line" id="ddbSumLine"></div>
+            <div class="ddb_footer-sub" id="ddbSumSub"></div>
+          </div>
+          <div class="ddb_footer-chevron" id="ddbFooterChevron" data-action="toggle-sheet">︿</div>
+          <button class="ddb_cta" id="ddbNextBtn" type="button" data-action="next">Weiter</button>
+        </footer>
+      </div>
+
+      <aside class="ddb_sidebar">
+        <div class="ddb_kicker-inv">Ihre Buchung</div>
+        <div class="ddb_sidebar-services" id="ddbSummarySide"></div>
+        <div class="ddb_sidebar-divider"></div>
+        <div class="ddb_sidebar-meta" id="ddbSidebarMeta"></div>
+        <div class="ddb_sidebar-divider"></div>
+        <div class="ddb_sidebar-total-row">
+          <span class="ddb_total-label">Gesamt</span>
+          <span class="ddb_total-value" id="ddbSideTotal"></span>
+        </div>
+        <button class="ddb_cta ddb_cta--side" id="ddbNextBtnSide" type="button" data-action="next">Weiter</button>
+        <p class="ddb_cancel-note ddb_cancel-note--side">Kostenlose Stornierung bis 24 Std. vor dem Termin.</p>
+      </aside>
+
+    </div>
+  </div>
+
+  <div class="ddb_sheet-backdrop" id="ddbSheetBackdrop" data-action="close-sheet"></div>
+  <div class="ddb_sheet" id="ddbSheet">
+    <div class="ddb_sheet-handle-row" data-action="close-sheet">
+      <div class="ddb_sheet-handle"></div>
+    </div>
+    <div class="ddb_sheet-header">
+      <div class="ddb_kicker-inv">Ihre Buchung</div>
+      <div class="ddb_sheet-close" data-action="close-sheet">✕</div>
+    </div>
+    <div class="ddb_sheet-body">
+      <div class="ddb_sidebar-services" id="ddbSheetServices"></div>
+      <div class="ddb_sidebar-divider"></div>
+      <div class="ddb_sidebar-meta" id="ddbSheetMeta"></div>
+      <div class="ddb_sidebar-divider"></div>
+      <div class="ddb_sidebar-total-row">
+        <span class="ddb_total-label">Gesamt</span>
+        <span class="ddb_total-value" id="ddbSheetTotal"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ddb_done" id="ddbDone" hidden>
+    <div class="ddb_done-circle">✓</div>
+    <h2 class="ddb_done-title">Termin bestätigt</h2>
+    <p class="ddb_done-desc">Wir haben alle Details an <span class="ddb_done-email" id="ddbDoneEmail"></span> geschickt.</p>
+    <div class="ddb_done-card">
+      <div class="ddb_done-when" id="ddbDoneWhen"></div>
+      <div class="ddb_done-services" id="ddbDoneServices"></div>
+      <div class="ddb_done-divider"></div>
+      <div class="ddb_done-row"><span>Buchungscode</span><span class="ddb_done-strong" id="ddbDoneCode"></span></div>
+      <div class="ddb_done-row"><span>Zahlung</span><span class="ddb_done-strong" id="ddbDonePay"></span></div>
+      <div class="ddb_done-row"><span>Gesamt</span><span class="ddb_done-strong" id="ddbDoneTotal"></span></div>
+      <div class="ddb_done-note" id="ddbDoneNote"></div>
+    </div>
+    <button class="ddb_restart" id="ddbRestartBtn" type="button">Weitere Buchung</button>
+  </div>
+
+</div>

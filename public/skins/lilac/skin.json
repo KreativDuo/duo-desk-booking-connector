@@ -1,0 +1,9 @@
+{
+  "key": "lilac",
+  "label": "Lilac",
+  "source": "BookingWidget - Lilac.dc.html",
+  "defaultAccent": "#7C3AED",
+  "headingFont": "Outfit",
+  "bodyFont": "Outfit",
+  "requires": ["services", "categories", "staff", "slots", "cross_sell_items"]
+}

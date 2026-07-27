@@ -1,0 +1,9 @@
+{
+  "key": "studio",
+  "label": "Studio",
+  "source": "BookingWidget - Studio.dc.html",
+  "defaultAccent": "#C76F52",
+  "headingFont": "Space Grotesk",
+  "bodyFont": "Space Grotesk",
+  "requires": ["services", "categories", "staff", "slots", "cross_sell_items"]
+}

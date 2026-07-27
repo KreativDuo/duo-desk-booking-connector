@@ -1,0 +1,465 @@
+.duo-desk-booking-admin {
+  --ddb-admin-accent: #6d5dfc;
+  --ddb-admin-bg: #f6f7fb;
+  --ddb-admin-border: #dcdcde;
+  --ddb-admin-muted: #646970;
+  --ddb-admin-surface: #fff;
+  --ddb-admin-text: #1d2327;
+  max-width: none;
+  width: calc(100% - 20px);
+}
+
+.duo-desk-booking-admin,
+.duo-desk-booking-admin * {
+  box-sizing: border-box;
+}
+
+.ddb-admin-hero,
+.ddb-admin-section,
+.ddb-admin-stat,
+.ddb-admin-instance-card,
+.ddb-admin-shortcode-card,
+.ddb-admin-skin-card {
+  background: var(--ddb-admin-surface);
+  border: 1px solid var(--ddb-admin-border);
+  border-radius: 8px;
+}
+
+.ddb-admin-hero {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin: 22px 0 18px;
+  padding: 26px 28px;
+}
+
+.ddb-admin-eyebrow {
+  color: var(--ddb-admin-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.ddb-admin-hero h1,
+.ddb-admin-section h2,
+.ddb-admin-instance-card h3,
+.ddb-admin-shortcode-card h3 {
+  color: var(--ddb-admin-text);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.ddb-admin-hero h1 {
+  font-size: 30px;
+}
+
+.ddb-admin-hero p,
+.ddb-admin-section p,
+.ddb-admin-stat p,
+.ddb-admin-shortcode-card p {
+  color: var(--ddb-admin-muted);
+  font-size: 14px;
+  margin: 8px 0 0;
+  max-width: 720px;
+}
+
+.ddb-admin-hero__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.ddb-admin-stats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.ddb-admin-stat {
+  padding: 18px;
+}
+
+.ddb-admin-stat span,
+.ddb-admin-instance-card__head span,
+.ddb-admin-field span {
+  color: var(--ddb-admin-muted);
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ddb-admin-stat strong {
+  color: var(--ddb-admin-text);
+  display: block;
+  font-size: 26px;
+  line-height: 1.1;
+  margin-top: 8px;
+}
+
+.ddb-admin-stat.is-warning {
+  border-color: #dba617;
+}
+
+.ddb-admin-section {
+  margin-top: 18px;
+  padding: 22px;
+}
+
+.ddb-admin-section__head {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.ddb-admin-instance-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ddb-admin-instance-card {
+  padding: 18px;
+}
+
+.ddb-admin-instance-card__head {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ddb-admin-instance-card__head h3 {
+  font-size: 20px;
+  margin-top: 4px;
+}
+
+.ddb-admin-field-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ddb-admin-field {
+  display: grid;
+  gap: 6px;
+}
+
+.ddb-admin-field.is-wide {
+  grid-column: span 2;
+}
+
+.duo-desk-booking-admin input {
+  max-width: 100%;
+  min-height: 36px;
+  width: 100%;
+}
+
+.duo-desk-booking-admin input[type="color"] {
+  min-height: 36px;
+  padding: 2px;
+}
+
+.ddb-admin-mini-shortcodes {
+  border-top: 1px solid #f0f0f1;
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+.ddb-admin-shortcode-grid,
+.ddb-admin-skin-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ddb-admin-shortcode-card {
+  padding: 16px;
+}
+
+.ddb-admin-copy {
+  align-items: center;
+  background: #f6f7f7;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-top: 10px;
+  padding: 9px;
+}
+
+.ddb-admin-copy code {
+  background: transparent;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ddb-admin-skin-card {
+  background: var(--skin-bg);
+  color: var(--skin-text);
+  display: grid;
+  gap: 8px;
+  min-height: 150px;
+  padding: 16px;
+}
+
+.ddb-admin-skin-card span {
+  background: var(--skin-accent);
+  border-radius: 999px;
+  display: block;
+  height: 10px;
+  width: 56px;
+}
+
+.ddb-admin-skin-card strong {
+  font-size: 20px;
+}
+
+.ddb-admin-skin-card code {
+  background: rgba(255, 255, 255, 0.62);
+  border-radius: 5px;
+  color: inherit;
+  display: inline-block;
+  justify-self: start;
+  padding: 4px 7px;
+}
+
+.ddb-admin-skin-card small {
+  opacity: 0.78;
+}
+
+.ddb-admin-acf {
+  align-items: center;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.ddb-admin-pill {
+  background: #f0f6fc;
+  border: 1px solid #72aee6;
+  border-radius: 999px;
+  color: #135e96;
+  display: inline-flex;
+  font-weight: 700;
+  padding: 6px 12px;
+}
+
+.ddb-admin-pill.is-warning {
+  background: #fcf9e8;
+  border-color: #dba617;
+  color: #8a6100;
+}
+
+.ddb-ui-options-page {
+  max-width: none;
+  width: calc(100% - 20px);
+}
+
+.ddb-ui-options-hero {
+  margin-bottom: 18px;
+}
+
+.ddb-ui-options-layout {
+  align-items: start;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(420px, 0.45fr) minmax(760px, 1fr);
+}
+
+.ddb-ui-options-fields,
+.ddb-ui-preview-wrap {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.ddb-ui-options-fields {
+  overflow: hidden;
+}
+
+.ddb-ui-options-panel-head,
+.ddb-ui-preview-head {
+  border-bottom: 1px solid #f0f0f1;
+  padding: 18px 20px;
+}
+
+.ddb-ui-options-panel-head h2,
+.ddb-ui-options-panel-head p,
+.ddb-ui-preview-head h2,
+.ddb-ui-preview-head p {
+  margin: 0;
+}
+
+.ddb-ui-options-panel-head h2,
+.ddb-ui-preview-head h2 {
+  font-size: 18px;
+}
+
+.ddb-ui-options-panel-head p,
+.ddb-ui-preview-head p {
+  color: #646970;
+  margin-top: 4px;
+}
+
+.ddb-ui-options-fields .acf-fields {
+  border: 0;
+}
+
+.ddb-ui-options-fields .acf-field {
+  padding: 18px 20px;
+}
+
+.ddb-ui-options-fields .submit {
+  border-top: 1px solid #f0f0f1;
+  margin: 0;
+  padding: 18px 20px;
+}
+
+.ddb-ui-preview-wrap {
+  overflow: hidden;
+  position: sticky;
+  top: 42px;
+}
+
+.ddb-ui-preview-head {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.ddb-ui-preview-device {
+  background: #f6f7f7;
+  border: 1px solid #dcdcde;
+  border-radius: 999px;
+  display: inline-flex;
+  padding: 3px;
+}
+
+.ddb-ui-preview-device button {
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: #50575e;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 10px;
+}
+
+.ddb-ui-preview-device button.is-active {
+  background: #1d2327;
+  color: #fff;
+}
+
+.ddb-ui-preview-frame {
+  --ddb-preview-shadow: rgba(0, 0, 0, 0.16);
+  background: #f6f7f7;
+  min-width: 0;
+  overflow: auto;
+  padding: 24px;
+}
+
+.ddb-ui-preview-frame.is-mobile {
+  display: flex;
+  justify-content: center;
+}
+
+.ddb-ui-preview-iframe {
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 22px 54px var(--ddb-preview-shadow);
+  display: block;
+  height: 860px;
+  max-width: 1180px;
+  min-width: 760px;
+  width: 100%;
+}
+
+.ddb-ui-preview-frame.is-mobile .ddb-ui-preview-iframe {
+  height: 820px;
+  max-width: 390px;
+  min-width: 0;
+  width: 390px;
+}
+
+.duo-desk-booking-test.is-ok {
+  border-color: #008a20;
+  color: #008a20;
+}
+
+.duo-desk-booking-test.is-error {
+  border-color: #b32d2e;
+  color: #b32d2e;
+}
+
+.ddb-admin-empty {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1120px) {
+  .ddb-ui-options-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ddb-ui-preview-wrap {
+    position: static;
+  }
+
+  .ddb-admin-instance-grid,
+  .ddb-admin-shortcode-grid,
+  .ddb-admin-skin-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ddb-admin-field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 782px) {
+  .ddb-admin-hero,
+  .ddb-admin-acf,
+  .ddb-admin-section__head,
+  .ddb-admin-instance-card__head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ddb-admin-hero__actions {
+    justify-content: flex-start;
+  }
+
+  .ddb-admin-stats,
+  .ddb-admin-instance-grid,
+  .ddb-admin-shortcode-grid,
+  .ddb-admin-skin-grid,
+  .ddb-admin-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ddb-admin-field.is-wide {
+    grid-column: auto;
+  }
+
+  .ddb-admin-copy {
+    grid-template-columns: 1fr;
+  }
+}

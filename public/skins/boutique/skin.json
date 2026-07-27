@@ -1,0 +1,9 @@
+{
+  "key": "boutique",
+  "label": "Boutique",
+  "source": "BookingWidget - Boutique.dc.html",
+  "defaultAccent": "#5F7A6A",
+  "headingFont": "Cormorant Garamond",
+  "bodyFont": "Karla",
+  "requires": ["services", "categories", "staff", "slots", "cross_sell_items"]
+}

@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to Duo Desk Booking Connector are documented in this file.
+
+The format follows Keep a Changelog principles, and this project uses semantic versioning.
+
+## [0.2.0] - 2026-07-27
+
+### Added
+
+- Admin action to clear connector-owned transient cache entries.
+- Promotions shortcode and Elementor widget support.
+- Virtual Elementor promotion data source for loop item layouts.
+- Promotion field widgets for title, text, image, CTA, discount, period, and connected services.
+- Swiper-based promotions carousel/slider controls.
+- Highlight simulation and highlight color settings for promotion previews.
+- Five dedicated booking skins: Lilac, Atelier, Noir, Studio, Boutique.
+- ACF-backed Booking UI options page with live preview.
+- Scoped CSS reset for booking widgets.
+
+### Changed
+
+- Service IDs are normalized consistently as strings in live booking data, manual selection, and promotion prefill.
+- Promotion prefill keeps the booking wizard on the service step with services preselected.
+- REST request parameters are sanitized recursively before proxy calls.
+- Elementor and admin request handling now validates scalar values before sanitization.
+- Connection test input handling now unslashes and sanitizes REST parameters explicitly.
+
+### Fixed
+
+- Fixed selected services not being added to the booking summary after clicking a service in the frontend.
+- Fixed promotion prefill mismatches caused by numeric/string service ID differences.
+- Fixed unsafe array handling in admin success query parameters.
+- Fixed malformed handling risk for Elementor editor request parameters.
+
+### Security
+
+- Added capability and nonce protected cache reset.
+- Hardened REST proxy request sanitization.
+- Hardened public rate-limit IP input normalization.
+
+## [0.1.0] - 2026-06-30
+
+### Added
+
+- Initial WordPress Plugin Boilerplate based connector structure.
+- Multi-instance DUO Desk / BeautyBooking settings.
+- Server-side WordPress REST proxy for frontend booking calls.
+- Booking and last-minute shortcodes.
+- Initial Elementor widgets.
+- Read endpoint caching and write endpoint rate limiting.

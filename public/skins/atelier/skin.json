@@ -1,0 +1,9 @@
+{
+  "key": "atelier",
+  "label": "Atelier",
+  "source": "BookingWidget - Atelier.dc.html",
+  "defaultAccent": "#57714E",
+  "headingFont": "Instrument Serif",
+  "bodyFont": "Instrument Sans",
+  "requires": ["services", "categories", "staff", "slots", "cross_sell_items"]
+}

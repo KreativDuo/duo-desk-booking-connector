@@ -1,0 +1,9 @@
+{
+  "key": "noir",
+  "label": "Noir",
+  "source": "BookingWidget - Noir.dc.html",
+  "defaultAccent": "#C9A45C",
+  "headingFont": "Marcellus",
+  "bodyFont": "Jost",
+  "requires": ["services", "categories", "staff", "slots", "cross_sell_items"]
+}
