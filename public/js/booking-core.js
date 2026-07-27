@@ -136,7 +136,11 @@
   }
 
   function serviceCategory(service) {
-    return service.category_title || service.category_name || service.category || label("uncategorized", "Weitere");
+    var title = String(service.category_title || service.category_name || service.category_label || service.category || "").trim();
+    if (title && title !== "0" && !/^\d+$/.test(title)) {
+      return title;
+    }
+    return label("uncategorized", "Weitere");
   }
 
   function isTopService(service) {
@@ -3259,10 +3263,34 @@
 
   window.DuoDeskBookingInit = initBookingWidgets;
   window.DuoDeskBookingRefreshScrollbars = enhanceBookingScrollbars;
+  function resetTemplateDemoData(root, config) {
+    if (!root || !config || root.dataset.preview === "1") {
+      return;
+    }
+
+    if (Array.isArray(config.services)) {
+      config.services = [];
+    }
+    if (Array.isArray(config.cats)) {
+      config.cats = [];
+    }
+    if (Array.isArray(config.suggestions)) {
+      config.suggestions = [];
+    }
+    if (Array.isArray(config.rituals)) {
+      config.rituals = [];
+    }
+    if (Array.isArray(config.singles)) {
+      config.singles = [];
+    }
+  }
+
   window.loadLiveData = window.loadLiveData || function (root, config) {
     if (!root || !config || !root.dataset || !root.dataset.instance) {
       return Promise.resolve();
     }
+
+    resetTemplateDemoData(root, config);
 
     return post("get_services", {
       instance: root.dataset.instance,
@@ -3283,9 +3311,12 @@
         }
         return "Weitere";
       }
+      function serviceCategoryId(service, fallbackTitle) {
+        return cleanText(service.category_id || service.category_key || service.category_slug) || fallbackTitle || "Weitere";
+      }
       var services = (payload.data || []).map(function (service) {
-        var categoryId = cleanText(service.category_id || service.category_key || service.category_slug || service.category_title) || "default";
         var categoryTitle = serviceCategoryTitle(service);
+        var categoryId = serviceCategoryId(service, categoryTitle);
         var price = service.discounted_price !== null && service.discounted_price !== undefined ? service.discounted_price : service.price;
         return {
           id: String(service.id || ""),
@@ -3312,23 +3343,35 @@
       }
 
       config.services = services;
+      if (Array.isArray(config.singles)) {
+        config.singles = services;
+      }
+      if (Array.isArray(config.rituals)) {
+        config.rituals = [];
+      }
+      var categories = {};
+      (payload.data || []).forEach(function (service) {
+        var categoryTitle = serviceCategoryTitle(service);
+        var categoryId = serviceCategoryId(service, categoryTitle);
+        if (!categories[categoryTitle]) {
+          categories[categoryTitle] = {
+            id: categoryTitle,
+            catId: categoryId,
+            name: categoryTitle,
+            initial: categoryTitle.slice(0, 1).toUpperCase()
+          };
+        }
+      });
+      var categoryList = Object.keys(categories).map(function (key) {
+        return categories[key];
+      });
       if (Array.isArray(config.cats)) {
-        var categories = {};
-        (payload.data || []).forEach(function (service) {
-          var categoryId = cleanText(service.category_id || service.category_key || service.category_slug || service.category_title) || "default";
-          var categoryTitle = serviceCategoryTitle(service);
-          if (!categories[categoryTitle]) {
-            categories[categoryTitle] = {
-              id: categoryTitle,
-              catId: categoryId,
-              name: categoryTitle,
-              initial: categoryTitle.slice(0, 1).toUpperCase()
-            };
-          }
-        });
-        config.cats = Object.keys(categories).map(function (key) {
-          return categories[key];
-        });
+        config.cats = categoryList;
+      }
+      if (Array.isArray(config.suggestions)) {
+        config.suggestions = categoryList.map(function (category) {
+          return category.name || category.id || "";
+        }).filter(Boolean);
       }
     }).catch(function () {});
   };

@@ -86,7 +86,7 @@ final class Duo_Desk_Booking_Connector_ACF {
             $this->plugin_name . '-preview-core',
             DUO_DESK_BOOKING_CONNECTOR_URL . 'public/css/booking-core.css',
             [],
-            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.2'
+            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.3'
         );
 
         foreach (Duo_Desk_Booking_Connector_Skins::all() as $skin_key => $skin) {
@@ -94,14 +94,14 @@ final class Duo_Desk_Booking_Connector_ACF {
                 $this->plugin_name . '-preview-skin-' . $skin_key,
                 DUO_DESK_BOOKING_CONNECTOR_URL . 'public/skins/' . $skin_key . '/' . $skin_key . '.css',
                 [$this->plugin_name . '-preview-core'],
-                defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.2'
+                defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.3'
             );
 
             wp_enqueue_script(
                 $this->plugin_name . '-preview-skin-' . $skin_key,
                 DUO_DESK_BOOKING_CONNECTOR_URL . 'public/skins/' . $skin_key . '/' . $skin_key . '.js',
                 [],
-                defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.2',
+                defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.3',
                 true
             );
         }
@@ -110,7 +110,7 @@ final class Duo_Desk_Booking_Connector_ACF {
             $this->plugin_name . '-preview-runtime',
             DUO_DESK_BOOKING_CONNECTOR_URL . 'public/js/booking-core.js',
             [],
-            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.2',
+            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.3',
             true
         );
 
@@ -130,14 +130,14 @@ final class Duo_Desk_Booking_Connector_ACF {
             $this->plugin_name . '-admin',
             DUO_DESK_BOOKING_CONNECTOR_URL . 'admin/css/duo-desk-booking-connector-admin.css',
             [],
-            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.2'
+            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.3'
         );
 
         wp_enqueue_script(
             $this->plugin_name . '-admin',
             DUO_DESK_BOOKING_CONNECTOR_URL . 'admin/js/duo-desk-booking-connector-admin.js',
             [$this->plugin_name . '-preview-runtime'],
-            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.2',
+            defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.3',
             true
         );
 
@@ -341,7 +341,7 @@ final class Duo_Desk_Booking_Connector_ACF {
     }
 
     private function preview_assets(): array {
-        $version = defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.2';
+        $version = defined('DUO_DESK_BOOKING_CONNECTOR_VERSION') ? DUO_DESK_BOOKING_CONNECTOR_VERSION : '0.3.3';
         $assets = [
             'fontCss' => 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Jost:wght@400;500;600;700&family=Karla:wght@400;500;600;700&family=Lato:wght@400;700&family=Marcellus&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
             'coreCss' => DUO_DESK_BOOKING_CONNECTOR_URL . 'public/css/booking-core.css?ver=' . rawurlencode($version),

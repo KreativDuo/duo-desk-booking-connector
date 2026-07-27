@@ -641,7 +641,6 @@
   });
 
   /* ============================== 7. INIT ============================== */
-render();
   loadLiveData(ROOT, CONFIG).finally(render);
   }
 

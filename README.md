@@ -236,7 +236,7 @@ Keep these in sync for every release:
 - plugin header version in `duo-desk-booking-connector.php`
 - `DUO_DESK_BOOKING_CONNECTOR_VERSION`
 - latest entry in `CHANGELOG.md`
-- Git tag, for example `v0.3.2`
+- Git tag, for example `v0.3.3`
 
 ## Changelog
 

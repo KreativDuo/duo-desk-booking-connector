@@ -649,6 +649,6 @@ final class Duo_Desk_Booking_Connector_Public {
 
     private function cache_key(string $endpoint, string $instance_key, array $params): string {
         ksort($params);
-        return 'ddb_' . md5($endpoint . '|' . $instance_key . '|' . wp_json_encode($params));
+        return 'ddb_v2_' . md5($endpoint . '|' . $instance_key . '|' . wp_json_encode($params));
     }
 }

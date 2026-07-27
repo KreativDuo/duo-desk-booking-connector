@@ -4,6 +4,15 @@ All notable changes to Duo Desk Booking Connector are documented in this file.
 
 The format follows Keep a Changelog principles, and this project uses semantic versioning.
 
+## [0.3.3] - 2026-07-27
+
+### Fixed
+
+- Prevented template skin demo service/category data from rendering in live booking widgets before API data arrives.
+- Rebuilt template skin category filters from live DUO Desk `category_title` values instead of old concept labels.
+- Bumped the connector read-cache namespace so stale service/category transient data is bypassed automatically.
+- Hid numeric category IDs from booking UI fallbacks.
+
 ## [0.3.2] - 2026-07-27
 
 ### Fixed
