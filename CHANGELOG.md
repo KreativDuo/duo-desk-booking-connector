@@ -4,6 +4,17 @@ All notable changes to Duo Desk Booking Connector are documented in this file.
 
 The format follows Keep a Changelog principles, and this project uses semantic versioning.
 
+## [0.3.1] - 2026-07-27
+
+### Changed
+
+- Service search and context remain visible while only service/category result groups scroll internally.
+- Boutique keeps the "Wonach suchst du?" context visible while category and popular-service grids scroll.
+
+### Fixed
+
+- Avoided scrolling the entire left booking column on service-selection steps.
+
 ## [0.3.0] - 2026-07-27
 
 ### Added

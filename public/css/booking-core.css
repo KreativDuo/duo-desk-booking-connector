@@ -156,7 +156,7 @@
   max-height: var(--ddb-booking-current-max-height);
 }
 
-.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] :is(.ddb_scroll, .ddb_body) {
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] :is(.ddb_scroll, .ddb_body, .ddb_service-scroll, .ddb_step) {
   max-height: 100%;
   overscroll-behavior: contain;
   position: relative;
@@ -164,10 +164,61 @@
   -ms-overflow-style: none;
 }
 
-.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] :is(.ddb_scroll, .ddb_body)::-webkit-scrollbar {
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] :is(.ddb_scroll, .ddb_body, .ddb_service-scroll, .ddb_step)::-webkit-scrollbar {
   display: none;
   height: 0;
   width: 0;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"]:not([data-skin="studio"]) :is(.ddb_scroll, .ddb_body) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"]:not([data-skin="studio"]) .ddb_scroll > .ddb_header,
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"]:not([data-skin="studio"]) .ddb_content-col > :is(.ddb_header-mobile, .ddb_header-desktop, .ddb_progress-wrap) {
+  flex: 0 0 auto;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"]:not([data-skin="studio"]) :is(.ddb_scroll, .ddb_body) > .ddb_step:not([hidden]) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"]:not([data-skin="studio"]) #ddbStep0:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] #ddbStep0 > :is(.ddb_search-row, .ddb_back-to-all) {
+  flex: 0 0 auto;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] :is(#ddbEntryBlock, #ddbResultsBlock) {
+  min-height: 0;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] #ddbEntryBlock.ddb-has-inner-scroll,
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] #ddbResultsBlock.ddb-has-inner-scroll {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_service-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 12px;
+  margin-right: -12px;
+}
+
+.duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb_service-scroll > [hidden] {
+  display: none !important;
 }
 
 .duo-desk-booking.duo-desk-booking[data-module="booking"][data-renderer="template"] .ddb-scrollbar-host {

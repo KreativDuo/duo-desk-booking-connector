@@ -2919,9 +2919,89 @@
     }
 
     root.dataset.ddbScrollbarsInitialized = "1";
-    Array.prototype.slice.call(root.querySelectorAll(".ddb_scroll, .ddb_body")).forEach(function (scrollArea) {
+    prepareServiceScrollAreas(root);
+    var selectors = root.dataset.skin === "studio"
+      ? ".ddb_scroll, .ddb_service-scroll"
+      : ".ddb_service-scroll, .ddb_step:not(#ddbStep0)";
+    Array.prototype.slice.call(root.querySelectorAll(selectors)).forEach(function (scrollArea) {
       createVisualScrollbar(root, scrollArea);
     });
+  }
+
+  /**
+   * Moves long service/category collections into inner scroll groups.
+   *
+   * @param {HTMLElement} root Booking widget root element.
+   * @return {void}
+   */
+  function prepareServiceScrollAreas(root) {
+    var skin = root.dataset.skin || "";
+    var step = root.querySelector("#ddbStep0");
+    if (!step || step.dataset.ddbServiceScrollPrepared === "1") {
+      return;
+    }
+
+    step.dataset.ddbServiceScrollPrepared = "1";
+    if (skin === "lilac") {
+      wrapScrollGroup(step, ["#ddbCatsBlock", "#ddbServicesBlock", "#ddbSearchResults"], "ddb_service-scroll--service-step");
+      return;
+    }
+    if (skin === "atelier") {
+      wrapScrollGroup(step, ["#ddbSuggestionWrap", "#ddbGroups", "#ddbNoResults"], "ddb_service-scroll--service-step");
+      return;
+    }
+    if (skin === "noir") {
+      wrapScrollGroup(step, ["#ddbBrowseBlock", "#ddbSearchResults"], "ddb_service-scroll--service-step");
+      return;
+    }
+    if (skin === "boutique") {
+      var entryBlock = root.querySelector("#ddbEntryBlock");
+      var resultsBlock = root.querySelector("#ddbResultsBlock");
+      if (entryBlock) {
+        entryBlock.classList.add("ddb-has-inner-scroll");
+        wrapScrollGroup(entryBlock, ["#ddbCatGrid", ".ddb_section-title--spaced", "#ddbTopGrid"], "ddb_service-scroll--entry");
+      }
+      if (resultsBlock) {
+        resultsBlock.classList.add("ddb-has-inner-scroll");
+        wrapScrollGroup(resultsBlock, ["#ddbResultGrid", "#ddbNoResults"], "ddb_service-scroll--results");
+      }
+      return;
+    }
+    if (skin === "studio") {
+      wrapScrollGroup(root.querySelector(".ddb_scroll") || step, ["#ddbPopularStrip", "#ddbServiceGrid", "#ddbNoResults"], "ddb_service-scroll--studio");
+    }
+  }
+
+  /**
+   * Wraps selected existing nodes in a custom scroll container.
+   *
+   * @param {HTMLElement} context DOM context.
+   * @param {string[]} selectors Selectors for direct or descendant nodes.
+   * @param {string} modifier Additional class name.
+   * @return {HTMLElement|null}
+   */
+  function wrapScrollGroup(context, selectors, modifier) {
+    if (!context || context.querySelector(".ddb_service-scroll." + modifier)) {
+      return null;
+    }
+
+    var nodes = selectors.map(function (selector) {
+      return context.querySelector(selector);
+    }).filter(function (node) {
+      return !!node;
+    });
+    if (!nodes.length) {
+      return null;
+    }
+
+    var wrapper = document.createElement("div");
+    wrapper.className = "ddb_service-scroll " + modifier;
+    nodes[0].parentNode.insertBefore(wrapper, nodes[0]);
+    nodes.forEach(function (node) {
+      wrapper.appendChild(node);
+    });
+
+    return wrapper;
   }
 
   /**
